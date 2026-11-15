@@ -1,0 +1,11 @@
+#!/bin/bash
+for a in "$@"; do
+  case "$a" in -print-file-name=*) echo "${a#-print-file-name=}"; exit 0;; esac
+done
+args=("$@"); out=(); i=0; n=${#args[@]}
+while ((i<n)); do
+  a="${args[i]}"
+  if [[ "$a" == -Xlinker && "${args[i+1]}" == --version-script* ]]; then ((i+=2)); continue; fi
+  out+=("$a"); ((i++))
+done
+exec ${ZIG:-zig} c++ -target x86-linux-gnu.2.14 "${out[@]}"

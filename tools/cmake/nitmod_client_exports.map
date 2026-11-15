@@ -1,0 +1,23 @@
+/* Dynamic symbol filter for the Nitmod client modules (cgame, ui).
+ *
+ * The original Nitmod 2.3.5 x86_64 cgame/ui binaries expose exactly four
+ * defined dynamic symbols - `_init`, `_fini`, `dllEntry` and `vmMain` -
+ * because that is all the ET engine needs to resolve with dlsym() after
+ * dlopen()ing the module (`_init` and `_fini` are the ELF entry points
+ * the dynamic loader runs for the module).
+ * The reconstructed build exported every symbol of the module instead
+ * (2023 symbols for cgame, 822 for ui), which leaks internal names into
+ * the process-wide symbol table and lets unrelated modules resolve
+ * accidental collisions.
+ *
+ * Applying this filter restores the original export surface exactly.
+ */
+{
+    global:
+        _init;
+        _fini;
+        dllEntry;
+        vmMain;
+    local:
+        *;
+};

@@ -1,0 +1,91 @@
+#include "ui/menudef.h"
+#define WINDOW_X		16
+#define WINDOW_Y		16
+#define WINDOW_WIDTH	608
+#define WINDOW_HEIGHT	448
+#define GROUP_NAME		"grpCustomCredits"
+#include "ui/menumacros.h"
+	
+menuDef {
+	name		"credits_custom"
+	visible		0
+	fullscreen	0
+	rect		WINDOW_X WINDOW_Y WINDOW_WIDTH WINDOW_HEIGHT
+	style		WINDOW_STYLE_FILLED
+	
+	onESC {
+		close credits_custom ;
+		open options_nit
+	}
+
+	itemDef {
+		name		"window"
+		group		GROUP_NAME
+		rect		0 0 WINDOW_WIDTH WINDOW_HEIGHT
+		style		WINDOW_STYLE_GRADIENT
+		backcolor	0.01 0.01 0.01 .95
+		border		WINDOW_BORDER_KCGRADIENT
+		bordercolor	1 .01 .01 1
+		visible		1
+		decoration
+	}
+
+	itemDef {
+		name		"sepTitle"
+		group		GROUP_NAME
+		rect		90 48 428 2
+		style		WINDOW_STYLE_FILLED
+		backcolor	1 .01 .01 .8
+		visible		1
+		decoration
+	}
+
+	itemDef {
+		name		"sepThanks"
+		group		GROUP_NAME
+		rect		150 232 308 1
+		style		WINDOW_STYLE_FILLED
+		backcolor	1 .01 .01 .5
+		visible		1
+		decoration
+	}
+
+	itemDef {
+		name		"sepSite"
+		group		GROUP_NAME
+		rect		90 372 428 1
+		style		WINDOW_STYLE_FILLED
+		backcolor	1 .01 .01 .5
+		visible		1
+		decoration
+	}
+
+#define CREDITS_Y	64
+
+	CREDIT( 300, 26, 640, 80, "^7N^1!^7TMOD ^gCUSTOM CREDITS", .38, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+	
+	CREDIT( 300, 62, 640, 80, "^1- ^7nitmod_custom.1.0.0 ^1-", .26, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+
+	CREDIT( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+36, 500, 12, "^0La-^QC^xo^/@^rs^ET", .3, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+54, 500, 12, "^g(Maintainer of nitmod_custom.1.0.0, based on N!tmod 2.3.5)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+68, 500, 12, "^g(Added administrator commands)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+82, 500, 12, "^g(Modernized and customized the on-screen visuals)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+96, 500, 12, "^g(The NxAC anti-cheat is no longer available in this version: replaced by CCxAC)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+
+	CREDIT( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+126, 500, 12, "^7ET^5c|^f#.^dJa^4y^9.#", .3, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+144, 500, 12, "^g(Author of JxAC, the anti-cheat code CCxAC is built from)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+
+#define THANKS_Y	CREDITS_Y + 184
+
+	CREDIT( 300, THANKS_Y+4, 640, 80, "^1- ^7SPECIAL THANKS ^1-", .26, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+
+	CREDIT( 300, THANKS_Y+28, 640, 8, "YCN-Hosting (for hosting test server in the past)", .2, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+	CREDIT( 300, THANKS_Y+44, 640, 8, "Everyone who reported bugs & gave new ideas!", .2, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+	CREDIT( 300, THANKS_Y+60, 640, 8, "^0|^4H^7o^1J^0|^4PaP^7yW^1oLF", .2, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+	CREDIT( 300, THANKS_Y+76, 640, 8, "^4B^7u^1z", .2, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+
+	CREDIT( 6, WINDOW_HEIGHT-58, WINDOW_WIDTH-12, 8, "^3Support and future updates of ^7nitmod_custom", .24, ITEM_ALIGN_CENTER, (.5*(WINDOW_WIDTH-24)), 8 )
+	CREDIT( 6, WINDOW_HEIGHT-42, WINDOW_WIDTH-12, 8, "^7clan-coast.fr/nitmod.php", .24, ITEM_ALIGN_CENTER, (.5*(WINDOW_WIDTH-24)), 8 )
+	BUTTON( 6+.33*(WINDOW_WIDTH-24)+6, WINDOW_HEIGHT-24, .34*(WINDOW_WIDTH-24), 18, "^7BACK", .3, 14, close credits_custom ; open options_nit )
+}
+

@@ -1,0 +1,64 @@
+# Builds and generated files
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled objects and modules
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+cgame_mac
+qagame_mac
+ui_mac
+
+# Packages, logs, databases and temporary files
+*.pk3
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.tmp
+*.orig
+*.rej
+*~
+
+# Local environments and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Local-only inputs (never published)
+/original/
+/reference/
+/tests/
+/companion/
