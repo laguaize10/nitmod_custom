@@ -20,12 +20,22 @@ The rule files are in the `CCxAC` folder of `nitmod_custom.zip`, to be placed in
 | File | Cvar | Content |
 | --- | --- | --- |
 | `ccxac_cvars.cfg` | `n_CCxAC_CvarFile` | Forbidden cvars checked by the cvar scan. |
-| `ccxac_cheats.cfg` | `n_CCxAC_CheatFile` | Known cheat database: type (`exe`, `dll` or `process`), name pattern, SHA1 checksum and action (`kick`, `ban` or `log`). |
+| `ccxac_cheats.cfg` | `n_CCxAC_CheatFile` | Known cheat database: `type,name,sha1,action` with type `exe`, `dll` or `process` and action `kick`, `ban`, `log` or `none`. See [Cheat database rules](#cheat-database-rules). |
 | `ccxac_md5.cfg` | `n_CCxAC_Md5File` | MD5 denylist of native game modules: one 32-character MD5 per line, with an optional label. |
 | `ccxac_forcecvar.cfg` | `n_CCxAC_ForceCvarFile` | Cvars forced on clients: `forcecvar <cvar> <value>` for an exact value, `sv_cvar <cvar> IN <min> <max>` for an allowed range, `sv_cvar <cvar> EQ <value>` for a required value. |
 | `ccxac_cvarscan.cfg` | | Known cheat cvars with the action to take: `cvar_name,action` (`kick`, `ban` or `log`). |
 
 At runtime the server creates a second `CCxAC` folder in the mod folder of the engine home path, with the player screenshots and `CCxAC_Violations.log`. See [installation.md](installation.md#ccxac-folders).
+
+## Cheat database rules
+
+Each line of `ccxac_cheats.cfg` is `type,name,sha1,action`.
+
+- The name is compared with the exact file name of the loaded module, ignoring case. `hook.dll` matches `hook.dll` only, never `aswhook.dll`. A wildcard (`*` or `?`) is used only when it is written in the rule.
+- A rule with a 40-character SHA1 is a confirmed detection: the action is applied when the name and the SHA1 both match. A name of `*` with a SHA1 matches that file whatever its name.
+- A rule with `*` as SHA1 matches the name only. The detection is not confirmed, so it is only written to the log: it never kicks or bans.
+- A rule with `*` as name and `*` as SHA1 is rejected when the file is loaded.
+- Native modules are also checked by content against `ccxac_md5.cfg`.
 
 ## Settings
 
