@@ -7,6 +7,7 @@
 #include "ccxac_tcp_server.h"
 #include "ccxac_gbridge.h"
 #include "ccxac_md5_rules.h"
+#include "ccxac_sig_rules.h"
 #include "ccxac_jpeg_validation.h"
 #include "ccxac_memory_rules.h"
 
@@ -22,19 +23,6 @@
 namespace ccxac {
 
 static const int kMaxClients = 64;
-
-/* ---- Recherche insensible à la casse ---- */
-static const char* stristr(const char* h, const char* n) {
-    if (!h || !n) return NULL;
-    size_t nl = strlen(n), hl = strlen(h);
-    if (nl > hl) return NULL;
-    for (size_t i = 0; i + nl <= hl; ++i) {
-        size_t j = 0;
-        while (j < nl && tolower((unsigned char)h[i + j]) == tolower((unsigned char)n[j])) ++j;
-        if (j == nl) return h + i;
-    }
-    return NULL;
-}
 
 /* ---- Réglages (cvars lues une fois par frame) ---- */
 struct Settings {
@@ -751,16 +739,35 @@ static void loadCheatDatabase(const char* filename) {
         return;
     }
     std::vector<CheatSignature> parsed;
+    int nameOnly = 0, rejected = 0;
     for (char* line = strtok(ruleBuffer, "\n"); line; line = strtok(NULL, "\n")) {
         while (*line == ' ' || *line == '\t') ++line;
         if (*line == '/' || *line == '#' || *line == '\r' || *line == '\0') continue;
         CheatSignature sig;
         memset(&sig, 0, sizeof(sig));
-        if (sscanf(line, "%15[^,],%255[^,],%63[^,],%15s", sig.type, sig.name, sig.checksum, sig.action) == 4)
-            parsed.push_back(sig);
+        if (sscanf(line, "%15[^,],%255[^,],%63[^,],%15s", sig.type, sig.name, sig.checksum, sig.action) != 4)
+            continue;
+        sigrules::trim(sig.type);
+        sigrules::trim(sig.name);
+        sigrules::trim(sig.checksum);
+        const char* error = sigrules::checkRule(sig.type, sig.name, sig.checksum);
+        if (error) {
+            gprintf("CCxAC: Ignoring cheat rule '%s,%s,%s': %s\n", sig.type, sig.name, sig.checksum, error);
+            ++rejected;
+            continue;
+        }
+        if (!strcmp(sig.checksum, "*") &&
+            (!strcasecmp(sig.action, "ban") || !strcasecmp(sig.action, "kick"))) {
+            /* Nom seul, sans empreinte : jamais de sanction automatique (journal seulement). */
+            gprintf("CCxAC: Cheat rule '%s,%s,*,%s' has no SHA1: it will only be logged, never sanctioned\n",
+                    sig.type, sig.name, sig.action);
+            ++nameOnly;
+        }
+        parsed.push_back(sig);
     }
     cheatSignatures.swap(parsed);
-    gprintf("CCxAC: Loaded %d cheat signatures from %s\n", (int)cheatSignatures.size(), filename);
+    gprintf("CCxAC: Loaded %d cheat signatures from %s (%d name-only log-only, %d rejected)\n",
+            (int)cheatSignatures.size(), filename, nameOnly, rejected);
 }
 
 /* ---- Liste noire MD5 ---- */
@@ -831,33 +838,40 @@ static void checkModuleSignature(int clientNum, const char* moduleName, const ch
     if (!md5rules::validBasename(moduleName) ||
         !md5rules::normalizeHash(checksum, 40, digest, sizeof(digest))) return;
 
+    /* Une règle confirmée (nom + SHA1) l'emporte sur une règle « nom seul » placée avant elle. */
+    const CheatSignature* confirmed = NULL;
+    const CheatSignature* unconfirmed = NULL;
     for (size_t i = 0; i < cheatSignatures.size(); ++i) {
         const CheatSignature& sig = cheatSignatures[i];
-        bool typeMatch = false;
-        if (!strcasecmp(sig.type, "dll") && (stristr(moduleName, ".dll") || stristr(moduleName, ".so")))
-            typeMatch = true;
-        else if (!strcasecmp(sig.type, "exe") && stristr(moduleName, ".exe"))
-            typeMatch = true;
-        else if (!strcasecmp(sig.type, "process"))
-            typeMatch = true;
-        if (!typeMatch) continue;
-        if (strcmp(sig.name, "*") != 0 && !stristr(moduleName, sig.name)) continue;
-        if (strcmp(sig.checksum, "*") != 0 && strcasecmp(digest, sig.checksum) != 0) continue;
+        const sigrules::Verdict v = sigrules::evaluate(sig.type, sig.name, sig.checksum, moduleName, digest);
+        if (v == sigrules::CONFIRMED) { confirmed = &sig; break; }
+        if (v == sigrules::LOG_ONLY && !unconfirmed) unconfirmed = &sig;
+    }
 
-        char safeName[128], details[512];
-        md5rules::safeText(moduleName, safeName, sizeof(safeName), 127);
-        snprintf(details, sizeof(details), "Cheat module detected: %s (SHA1: %s)", safeName, digest);
+    char safeName[128], details[512];
+    md5rules::safeText(moduleName, safeName, sizeof(safeName), 127);
 
-        const bool isBan = strcasecmp(sig.action, "ban") == 0;
-        const bool isKick = strcasecmp(sig.action, "kick") == 0;
-        if (isBan || isKick) {
-            if (!evidence[clientNum].pending)
-                recordViolation(clientNum, CCXAC_VIOLATION_CHECKSUM, details, false);
-            beginEvidence(clientNum, isBan, "Cheat module detected", details);
-        } else if (strcasecmp(sig.action, "none") != 0) {
-            recordViolation(clientNum, CCXAC_VIOLATION_CHECKSUM, details, false);
+    if (!confirmed) {
+        /* Nom correspondant, empreinte inconnue : détection ambiguë.
+         * Journal seulement : ni violation, ni capture, ni kick, ni ban. */
+        if (unconfirmed && strcasecmp(unconfirmed->action, "none") != 0) {
+            snprintf(details, sizeof(details),
+                     "Module %s (SHA1: %s) matches rule name %s but SHA1 is unknown: logged only, no sanction",
+                     safeName, digest, unconfirmed->name);
+            logAction(clientNum, "", details);
         }
         return;
+    }
+
+    snprintf(details, sizeof(details), "Cheat module detected: %s (SHA1: %s)", safeName, digest);
+    const bool isBan = strcasecmp(confirmed->action, "ban") == 0;
+    const bool isKick = strcasecmp(confirmed->action, "kick") == 0;
+    if (isBan || isKick) {
+        if (!evidence[clientNum].pending)
+            recordViolation(clientNum, CCXAC_VIOLATION_CHECKSUM, details, false);
+        beginEvidence(clientNum, isBan, "Cheat module detected", details);
+    } else if (strcasecmp(confirmed->action, "none") != 0) {
+        recordViolation(clientNum, CCXAC_VIOLATION_CHECKSUM, details, false);
     }
 }
 
