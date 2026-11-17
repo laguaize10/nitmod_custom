@@ -18,6 +18,13 @@ Unofficial custom version based on N!tmod 2.3.5 (not an official N!tmod release)
   n_CCxAC_AutoKick, n_CCxAC_Require, n_CCxAC_CvarScan, n_CCxAC_CvarScanWait,
   n_CCxAC_CvarScanInterval, n_CCxAC_ForceCvarFile, n_CCxAC_HeartbeatTimeout,
   n_CCxAC_HeartbeatAdminExempt
++ VPN guard (online provider checks, local database vpnguard.sqlite, log file vpnguard.log
+  with IP, n_guid, name, MAC and total)
++ VPN guard cvars: g_vpnGuardEnabled, g_vpnGuardApiKey1, g_vpnGuardApiKey2,
+  g_vpnGuardrMaxLevel, g_vpnGuardBanMessageVPN, g_vpnGuardBanMessageBlacklist,
+  g_vpnGuardDBPath
++ g_vpnGuardMaxLevel: if the highest level in levels.db is 12 and this is set to 10, every
+  player with no level or up to level 10 who uses a VPN is refused on the server
 + New admin commands (listed in !help):
   !ss - Takes a screenshot of a player (CCxAC)
   !map - Choose a map with !map mapname
@@ -30,6 +37,11 @@ Unofficial custom version based on N!tmod 2.3.5 (not an official N!tmod release)
   !botsmed - Sets bot difficulty to 4
   !botshard - Sets bot difficulty to 5
   !botsultra - Sets bot difficulty to 6
+  !vpn - Manage the VPN guard or queue fresh background checks
+  !whitelist - Manage persistent VPN IPv4 exemptions and ranges
+  !blacklist - Manage persistent VPN IPv4 blocks and ranges
+  !nguidlist - Manage persistent VPN exemptions by NGUID
+  !vpn-check - Check one public IPv4 address against local rules and online providers
   !axisflags - Sets the country flag shown for Axis bots (no argument = list of countries)
   !alliesflags - Sets the country flag shown for Allies bots (no argument = list of countries)
   !axisflagsoff - Axis bots use their original flag again
