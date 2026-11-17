@@ -2,7 +2,7 @@
 #include "g_admin_sdk.h"
 #include "g_admin_extra.h"
 #include "g_nitmod_geoip.h"
-#include "vpnblocker/vpn_gbridge.h"
+#include "vpnguard/vpn_bridge.h"
 #include "ccxac/ccxac_gserver.h"
 #include "ccxac/ccxac_gbridge.h"
 
@@ -21,7 +21,7 @@ static const struct { const char *name; const char *desc; const char *syntax; } 
     {"botsmed", "Sets bot difficulty to 4", ""},
     {"botshard", "Sets bot difficulty to 5", ""},
     {"botsultra", "Sets bot difficulty to 6", ""},
-    {"vpn", "Manage the VPN blocker or queue fresh background checks", "[status|on|off|reload|check [name|slot#|all]]"},
+    {"vpn", "Manage vpnGuard or queue fresh background checks", "[status|on|off|reload|check [name|slot#|all]]"},
     {"whitelist", "Manage persistent VPN IPv4 exemptions and ranges", "[show [page]|add-ip IP REASON|add-ip-range START END REASON|remove-entry ID]"},
     {"blacklist", "Manage persistent VPN IPv4 blocks and ranges", "[show [page]|add-ip IP REASON|add-ip-range START END REASON|remove-entry ID]"},
     {"nguidlist", "Manage persistent VPN exemptions by NGUID", "[show [page]|add-nguid NGUID REASON|remove-nguid NGUID]"},

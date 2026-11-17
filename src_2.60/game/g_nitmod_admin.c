@@ -10,7 +10,7 @@
 #include "nitmod_database.h"
 #include "nitmod_admin_commands.h"
 #include "ccxac/ccxac_gserver.h"
-#include "vpnblocker/vpn_gbridge.h"
+#include "vpnguard/vpn_bridge.h"
 #include "nitmod_lua_events.h"
 #include "../sqlite/sqlite3.h"
 #include <time.h>

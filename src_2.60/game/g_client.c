@@ -1,7 +1,7 @@
 #include "g_nitmod_lua.h"
 #include "g_local.h"
 #include "g_nitmod_etbot_interface.h"
-#include "vpnblocker/vpn_gbridge.h"
+#include "vpnguard/vpn_bridge.h"
 #include "ccxac/ccxac_gserver.h"
 #include "g_nitmod_db_lifecycle.h"
 #include "g_nitmod_server_cvars.h"

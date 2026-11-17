@@ -93,7 +93,7 @@ static const nitmodAdminCommandInfo_t nitmodAdminCommands[] = {
     {"botsmed","Sets bot difficulty to 4",""},
     {"botshard","Sets bot difficulty to 5",""},
     {"botsultra","Sets bot difficulty to 6",""},
-    {"vpn","Manage the VPN blocker or queue fresh background checks","[status|on|off|reload|check [name|slot#|all]]"},
+    {"vpn","Manage vpnGuard or queue fresh background checks","[status|on|off|reload|check [name|slot#|all]]"},
     {"whitelist","Manage persistent VPN IPv4 exemptions and ranges","[show [page]|add-ip IP REASON|add-ip-range START END REASON|remove-entry ID]"},
     {"blacklist","Manage persistent VPN IPv4 blocks and ranges","[show [page]|add-ip IP REASON|add-ip-range START END REASON|remove-entry ID]"},
     {"nguidlist","Manage persistent VPN exemptions by NGUID","[show [page]|add-nguid NGUID REASON|remove-nguid NGUID]"},

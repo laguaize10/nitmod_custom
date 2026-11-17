@@ -4,7 +4,7 @@
 #include "g_local.h"
 #include "g_nitmod_etbot_interface.h"
 #include "ccxac/ccxac_gserver.h"
-#include "vpnblocker/vpn_gbridge.h"
+#include "vpnguard/vpn_bridge.h"
 #include "nitmod_build.h"
 #include "nitmod_support_time.h"
 #include "g_nitmod_db_lifecycle.h"
@@ -516,7 +516,7 @@ cvarTable_t		gameCvarTable[] = {
 #endif // SAVEGAME_SUPPORT
 
 	// points to the URL for mod information, should not be modified by server admin
-	{ &mod_url, "mod_url", "clan-coast.fr/nitmod.php", CVAR_SERVERINFO | CVAR_ROM, 0, qfalse },
+	{ &mod_url, "mod_url", "clan-coast.fr/nitmod_custom.php", CVAR_SERVERINFO | CVAR_ROM, 0, qfalse },
 	// configured by the server admin, points to the web pages for the server
 	{ &url, "URL", "", CVAR_SERVERINFO | CVAR_ARCHIVE, 0, qfalse },
 

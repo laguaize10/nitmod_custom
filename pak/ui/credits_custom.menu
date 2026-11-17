@@ -85,7 +85,7 @@ menuDef {
 	CREDIT( 300, THANKS_Y+76, 640, 8, "^4B^7u^1z", .2, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
 
 	CREDIT( 6, WINDOW_HEIGHT-58, WINDOW_WIDTH-12, 8, "^3Support and future updates of ^7nitmod_custom", .24, ITEM_ALIGN_CENTER, (.5*(WINDOW_WIDTH-24)), 8 )
-	CREDIT( 6, WINDOW_HEIGHT-42, WINDOW_WIDTH-12, 8, "^7clan-coast.fr/nitmod.php", .24, ITEM_ALIGN_CENTER, (.5*(WINDOW_WIDTH-24)), 8 )
+	CREDIT( 6, WINDOW_HEIGHT-42, WINDOW_WIDTH-12, 8, "^7clan-coast.fr/nitmod_custom.php", .24, ITEM_ALIGN_CENTER, (.5*(WINDOW_WIDTH-24)), 8 )
 	BUTTON( 6+.33*(WINDOW_WIDTH-24)+6, WINDOW_HEIGHT-24, .34*(WINDOW_WIDTH-24), 18, "^7BACK", .3, 14, close credits_custom ; open options_nit )
 }
 

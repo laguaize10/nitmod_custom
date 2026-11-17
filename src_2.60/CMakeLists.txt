@@ -110,8 +110,7 @@ function(nitmod_module target base_name define)
         "${CMAKE_CURRENT_SOURCE_DIR}/omnibot/et"
         "${CMAKE_CURRENT_SOURCE_DIR}/game/ccxac"
         "${CMAKE_CURRENT_SOURCE_DIR}/cgame/ccxac"
-        "${CMAKE_CURRENT_SOURCE_DIR}/game/vpnblocker"
-        "${CMAKE_CURRENT_SOURCE_DIR}/game/vpnblocker/jsoncpp")
+        "${CMAKE_CURRENT_SOURCE_DIR}/game/vpnguard")
     set_target_properties(${target} PROPERTIES
         PREFIX ""
         SUFFIX "${artifact_suffix}"
@@ -197,7 +196,7 @@ if(NITMOD_BUILD_QAGAME)
         botai/ai_main.c botai/ai_script.c botai/ai_script_actions.c botai/ai_team.c)
     set(NITMOD_QAGAME_SRC
         game/g_nitmod_ccxac.c game/ccxac/ccxac_server.cpp game/ccxac/ccxac_tcp_server.cpp game/ccxac/ccxac_gserver.cpp
-        game/g_nitmod_vpn.c game/vpnblocker/vpn_globals.cpp game/vpnblocker/vpn_commands.cpp game/vpnblocker/vpn_service.cpp game/vpnblocker/vpn_policy.cpp game/vpnblocker/vpn_http.cpp game/vpnblocker/jsoncpp/jsoncpp.cpp
+        game/g_vpn_bridge.c game/vpnguard/vpn_util.c game/vpnguard/vpn_json.c game/vpnguard/vpn_http.c game/vpnguard/vpn_net.c game/vpnguard/vpn_db.c game/vpnguard/vpn_core.c game/vpnguard/vpn_cmd.c
         game/g_nitmod_lua.c
         game/g_nitmod_global_stats.c game/nitmod_stats_transport.c
         game/g_nitmod_shoutcaster.c
