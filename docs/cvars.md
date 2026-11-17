@@ -27,6 +27,19 @@ Cvars added by Nitmod Custom. Set them in `nitmod_custom.cfg`. The "In `nitmod_c
 | `n_CCxAC_HeartbeatTimeout` | `3600000` | Client heartbeat timeout in milliseconds. The built-in default is 60000. |
 | `n_CCxAC_HeartbeatAdminExempt` | empty | Exempt administrators from the heartbeat check. |
 
+## vpnGuard
+
+vpnGuard blocks players who connect through a VPN or proxy. Each player IP is checked against local whitelist/blacklist lists and optional online checks. Players above `g_vpnGuardMaxLevel`, and NGUIDs in the NGUID whitelist, are never blocked.
+
+| Cvar | In `nitmod_custom.cfg` | Description |
+| --- | --- | --- |
+| `g_vpnGuardEnabled` | `` | Enable vpnGuard. `1` = active, `0` = disabled. Can also be changed in game with `!vpn on` / `!vpn off`. |
+| `g_vpnGuardApiKey1` | `` | API key used for the first online VPN/proxy check. Without an API key, only local whitelist/blacklist lists are used. |
+| `g_vpnGuardApiKey2` | `` | API key used for the second online VPN/proxy check. |
+| `g_vpnGuardMaxLevel` | `10` | Players with an admin level above this value are never blocked. |
+| `g_vpnGuardBanMessageVPN` | `VPN : VPN et proxy interdits sur ce serveur` | Message shown to a player refused because their IP is detected as a VPN or proxy. |
+| `g_vpnGuardBanMessageBlacklist` | `Liste noire : Votre adresse IP est bannie de ce serveur` | Message shown to a player whose IP address is present in the vpnGuard blacklist. |
+
 ## Lua
 
 | Setting | In `nitmod_custom.cfg` | Description |
