@@ -21,7 +21,7 @@ Unofficial custom version based on N!tmod 2.3.5 (not an official N!tmod release)
 + VPN guard (online provider checks, local database vpnguard.sqlite, log file vpnguard.log
   with IP, n_guid, name, MAC and total)
 + VPN guard cvars: g_vpnGuardEnabled, g_vpnGuardApiKey1, g_vpnGuardApiKey2,
-  g_vpnGuardrMaxLevel, g_vpnGuardBanMessageVPN, g_vpnGuardBanMessageBlacklist,
+  g_vpnGuardMaxLevel, g_vpnGuardBanMessageVPN, g_vpnGuardBanMessageBlacklist,
   g_vpnGuardDBPath
 + g_vpnGuardMaxLevel: if the highest level in levels.db is 12 and this is set to 10, every
   player with no level or up to level 10 who uses a VPN is refused on the server
