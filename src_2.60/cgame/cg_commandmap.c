@@ -967,6 +967,7 @@ void CG_DrawMap( float x, float y, float w, float h, int mEntFilter, mapScissor_
 			vec4_t color;
 			Vector4Set( color, 1.f, 1.f, 1.f, alpha );
 			trap_R_SetColor( color );
+                        CG_DrawPic( x, y, w, h, cgs.media.blackmaskShader );
 			if( cgs.ccLayers ) {
 				CG_DrawPic(x, y, w, h, cgs.media.commandCentreMapShaderTrans[cgs.ccSelectedLayer] );
 			} else {

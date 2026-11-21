@@ -49,6 +49,8 @@ Unofficial custom version based on N!tmod 2.3.5 (not an official N!tmod release)
 + Bot country flags cvars: g_botFlagAxis, g_botFlagAllies (0-250, -1 = original flag)
 + !botwar -1 disables the botwar mode
 ~ Compass moved to the top left of the screen and enlarged
+~ Fireteam overlay moved to the top right of the screen (the compass now takes the top left)
+~ The client identity file is now nckey.dat instead of nkey.dat, so it no longer interferes with the nkey.dat of N!tmod (players who play on both keep a separate identity on each)
 ~ !help: the command list is now grouped by category and colored
 ~ sv_NxAC replaced by sv_CCxAC, n_NxAC replaced by n_CCxAC
 ~ ui_browserNxAConly replaced by ui_browserCCxAConly

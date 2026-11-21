@@ -1552,6 +1552,7 @@ static void CG_RegisterGraphics( void ) {
 		cgs.media.commandCentreMapShaderTrans[0]	= trap_R_RegisterShaderNoMip( va( "levelshots/%s_cc_trans", cgs.rawmapname ) );
 		cgs.media.commandCentreAutomapShader[0]		= trap_R_RegisterShaderNoMip( va( "levelshots/%s_cc_automap", cgs.rawmapname ) );
 	}
+        cgs.media.blackmaskShader = trap_R_RegisterShaderNoMip( "images/blackmask" );
 	cgs.media.commandCentreAutomapMaskShader = trap_R_RegisterShaderNoMip( "levelshots/automap_mask" );
 	cgs.media.commandCentreAutomapBorderShader = trap_R_RegisterShaderNoMip( "ui/assets2/maptrim_long" );
 	cgs.media.commandCentreAutomapBorder2Shader = trap_R_RegisterShaderNoMip( "ui/assets2/maptrim_long2" );

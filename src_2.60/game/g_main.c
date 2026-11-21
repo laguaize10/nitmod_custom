@@ -672,8 +672,9 @@ NITMOD_MODULE_EXPORT intptr_t vmMain( intptr_t command, intptr_t arg0, intptr_t 
 				G_Printf( "^1Unable to Initialize Omni-Bot.\n" );
 			}
 			{
-				void G_NITMOD_OmniBotRestoreDifficulty(void);
+				void G_NITMOD_OmniBotRestoreDifficulty(void); void G_NITMOD_LoadMapConfigs(void);
 				G_NITMOD_OmniBotRestoreDifficulty();
+                                G_NITMOD_LoadMapConfigs();
 			}
 			endTime = trap_Milliseconds();
 			G_Printf( "^4Omni-Bot Initialization completed in %.2f seconds.\n",
@@ -1921,17 +1922,28 @@ static qboolean G_MapConfigPath(const char *text, int capacity, qboolean directo
 }
 
 void G_NITMOD_LoadMapConfigs(void) {
-	char defaults[1024], map[1024];
-	if(!g_mapConfigs.string[0]) return;
-	if(!G_MapConfigPath(g_mapConfigs.string, sizeof(g_mapConfigs.string), qtrue) ||
-	   !G_MapConfigPath(level.rawmapname, sizeof(level.rawmapname), qfalse)) {
-		G_Printf("^3Nitmod: invalid g_mapConfigs directory or map name; map configs skipped.\n");
-		return;
-	}
-	Com_sprintf(defaults, sizeof(defaults), "exec %s/default.cfg\n", g_mapConfigs.string);
-	Com_sprintf(map, sizeof(map), "exec %s/%s.cfg\n", g_mapConfigs.string, level.rawmapname);
-	trap_SendConsoleCommand(EXEC_APPEND, defaults);
-	trap_SendConsoleCommand(EXEC_APPEND, map);
+        char defaults[1024], map[1024], dir[256], mapname[MAX_QPATH];
+        int len;
+        if(!g_mapConfigs.string[0]) return;
+        Q_strncpyz(dir, g_mapConfigs.string, sizeof(dir));
+        /* L'original concatene dir + "/" : on tolere un "/" final saisi par l'admin. */
+        len = (int)strlen(dir);
+        while(len > 0 && dir[len - 1] == '/') dir[--len] = '\0';
+        if(!G_MapConfigPath(dir, sizeof(dir), qtrue)) {
+                G_Printf("^3Nitmod: invalid g_mapConfigs directory '%s'; map configs skipped.\n", g_mapConfigs.string);
+                return;
+        }
+        Com_sprintf(defaults, sizeof(defaults), "exec %s/default.cfg\n", dir);
+        trap_SendConsoleCommand(EXEC_APPEND, defaults);
+        Q_strncpyz(mapname, level.rawmapname, sizeof(mapname));
+        if(!mapname[0]) trap_Cvar_VariableStringBuffer("mapname", mapname, sizeof(mapname));
+        if(!G_MapConfigPath(mapname, sizeof(mapname), qfalse)) {
+                G_Printf("^3Nitmod: invalid map name '%s'; map config skipped (default.cfg queued).\n", mapname);
+                return;
+        }
+        Com_sprintf(map, sizeof(map), "exec %s/%s.cfg\n", dir, mapname);
+        trap_SendConsoleCommand(EXEC_APPEND, map);
+        G_Printf("Nitmod: map configs queued: %s/default.cfg, %s/%s.cfg\n", dir, dir, mapname);
 }
 
 void G_NITMOD_LoadMapCycleConfig(void) {
@@ -2180,7 +2192,6 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 		}
 	}
 
-	G_NITMOD_LoadMapConfigs();
 	G_InitWorldSession();
 	G_NITMOD_LoadMapCycleConfig();
 

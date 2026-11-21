@@ -20,6 +20,14 @@ Make sure `server.cfg` or `etlserver.cfg`, in the `etmain` folder, contains `exe
 
 This is expected. After a bot command (difficulty, `!botwar`), the values of `omni-bot.cfg` are restored on the next map. Change `omni-bot.cfg` to keep a value permanently.
 
+## Client identity file (nckey.dat)
+
+The client identity is stored in `nckey.dat` in the mod folder. It is created at the first connection and must be kept: deleting it creates a new identity, so a new level and XP on the servers. The file is separate from the `nkey.dat` used by N!tmod, so playing on both mods does not interfere.
+
+## Map configs or map scripts are not used
+
+Check that `g_mapConfigs` and `g_mapScriptDirectory` contain only a folder name (for example `mapConfigs`), not a full path. The server log shows `Nitmod: map configs queued` when the map config is found. The config file name must match the map name exactly.
+
 ## Reporting a problem
 
 Open an issue with the Nitmod Custom version, the engine and version, the operating system, the architecture, the map and the steps to reproduce. Remove passwords and personal information from the console output you include.

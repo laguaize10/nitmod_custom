@@ -289,8 +289,8 @@ static void CG_DrawOriginalFireTeamOverlay(const rectDef_t *rect) {
     }
     if(!count) return;
     width += 40;
-    previous = CG_NitmodHudAnchor(NITMOD_HUD_LEFT);
-    x = (int)rect->x; y = (int)(rect->y + 1);
+    previous = CG_NitmodHudAnchor(NITMOD_HUD_RIGHT);
+    x = (int)(640 - width - rect->x); y = (int)(rect->y + 1);
     CG_NitmodHudColors(background, border);
     CG_DrawRect(x, y, width, 16 + 12 * count, 1, border);
     CG_FillRect(x + 1, y + 1, width - 2, 14 + 12 * count, background);

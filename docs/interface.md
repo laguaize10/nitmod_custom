@@ -4,6 +4,10 @@
 
 The compass is displayed at the top left of the screen and is larger than in the original N!tmod.
 
+## Fireteam overlay
+
+The fireteam overlay, shown when you join or create a fireteam (F1), is displayed at the top right of the screen so that it is not hidden by the compass, which is at the top left.
+
 ## Help
 
 `!help` lists the commands grouped by category, in colors.

@@ -377,7 +377,7 @@ void NITMOD_ReadNKey(void) {
 	const char *failure = "file unavailable in game filesystem";
 	int length;
 	trap_Cvar_Set("n_guid", "");
-	length = trap_FS_FOpenFile("nkey.dat", &file, FS_READ);
+	length = trap_FS_FOpenFile("nckey.dat", &file, FS_READ);
 	/* Original decode64 stops at '='. A valid 32-byte identity occupies the
 	 * first 44 encoded bytes; existing files may have trailing data. Read
 	 * only that prefix, retain strict decoding, and never rewrite the file. */
@@ -397,7 +397,7 @@ void NITMOD_ReadNKey(void) {
 		return;
 	}
 	if(!warned) {
-		CG_Printf("^3Nitmod: nkey.dat: %s; FS_READ length=%d. No GUID supplied; existing files preserved.\n", failure, length);
+		CG_Printf("^3Nitmod: nckey.dat: %s; FS_READ length=%d. No GUID supplied; existing files preserved.\n", failure, length);
 		warned = qtrue;
 	}
 }

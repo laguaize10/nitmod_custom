@@ -1391,6 +1391,7 @@ typedef struct {
 	qhandle_t	commandCentreMapShaderTrans[MAX_COMMANDMAP_LAYERS];
 	qhandle_t	commandCentreAutomapShader[MAX_COMMANDMAP_LAYERS];
 	qhandle_t	commandCentreAutomapMaskShader;
+        qhandle_t       blackmaskShader;
 	qhandle_t	commandCentreAutomapBorderShader;
 	qhandle_t	commandCentreAutomapBorder2Shader;
 	qhandle_t	commandCentreAutomapCornerShader;

@@ -77,14 +77,14 @@ qboolean NITMOD_GenerateMissingNKey(char guid[33]) {
     for(i=0;i<4;++i) choices[i]=(unsigned int)rand();
     if(!NITMOD_CreateNKey(&time,choices,encoded)) return qfalse;
     /* Never replace a pre-existing identity, even if it is damaged. */
-    length=trap_FS_FOpenFile("nkey.dat",&file,FS_READ);
+    length=trap_FS_FOpenFile("nckey.dat",&file,FS_READ);
     if(file) { trap_FS_FCloseFile(file); return qfalse; }
     if(length >= 0) return qfalse;
-    trap_FS_FOpenFile("nkey.dat",&file,FS_WRITE);
+    trap_FS_FOpenFile("nckey.dat",&file,FS_WRITE);
     if(!file) return qfalse;
     trap_FS_Write(encoded,44,file); trap_FS_FCloseFile(file);
     file=0;
-    length=trap_FS_FOpenFile("nkey.dat",&file,FS_READ);
+    length=trap_FS_FOpenFile("nckey.dat",&file,FS_READ);
     if(!file) return qfalse;
     if(length != 44) { trap_FS_FCloseFile(file); return qfalse; }
     trap_FS_Read(stored,44,file); trap_FS_FCloseFile(file);
