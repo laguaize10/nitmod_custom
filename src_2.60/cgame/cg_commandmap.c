@@ -1020,6 +1020,34 @@ void CG_DrawMap( float x, float y, float w, float h, int mEntFilter, mapScissor_
 
         CG_DrawMapEntity( mEnt, x, y, w, h, mEntFilter, scissor, interactive, snap, icon_size );
 	}
+
+	/* Spectator marker, as at the end of the original CG_DrawMap: a free
+	 * spectator sees an arrow at the camera position, a spectator following a
+	 * player sees that player's class icon and arrow. */
+	if( cgs.clientinfo[cg.clientNum].team == TEAM_SPECTATOR ) {
+		float px, py, size;
+		float angle = 0.5f - ( cg.predictedPlayerState.viewangles[YAW] - 180.f ) / 360.f;
+
+		if( !scissor ) {
+			size = 12.f * cgs.ccZoomFactor;
+			px = ((cg.predictedPlayerEntity.lerpOrigin[0] - cg.mapcoordsMins[0]) * cg.mapcoordsScale[0]) * w;
+			py = ((cg.predictedPlayerEntity.lerpOrigin[1] - cg.mapcoordsMins[1]) * cg.mapcoordsScale[1]) * h;
+		} else {
+			size = ( scissor->zoomFactor / 5.159f ) * 12.f;
+			px = ((cg.predictedPlayerEntity.lerpOrigin[0] - cg.mapcoordsMins[0]) * cg.mapcoordsScale[0]) * w * scissor->zoomFactor - scissor->tl[0];
+			py = ((cg.predictedPlayerEntity.lerpOrigin[1] - cg.mapcoordsMins[1]) * cg.mapcoordsScale[1]) * h * scissor->zoomFactor - scissor->tl[1];
+		}
+		px += x - 0.5f * size;
+		py += y - 0.5f * size;
+
+		if( snap->ps.persistant[PERS_TEAM] != TEAM_SPECTATOR ) {
+			bg_playerclass_t *specClass = CG_PlayerClassForClientinfo( &cgs.clientinfo[snap->ps.clientNum], &cg_entities[snap->ps.clientNum] );
+			CG_DrawPic( px, py, size, size, specClass->icon );
+			CG_DrawRotatedPic( px, py, size, size, specClass->arrow, angle );
+		} else {
+			CG_DrawRotatedPic( px, py, size, size, cgs.media.ccMortarTargetArrow, angle );
+		}
+	}
 }
 
 void CG_DrawExpandedAutoMap( void ) {
