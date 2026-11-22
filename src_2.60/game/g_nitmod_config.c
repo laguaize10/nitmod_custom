@@ -509,7 +509,7 @@ void G_NITMOD_SetConfigString( int index, const char *value ) {
 	}
 
 	if ( result == NITMOD_CONFIG_UNSAFE ) {
-		G_Error( "G_NITMOD_SetConfigString: unsafe value for index %i", index );
+		G_Error( "G_NITMOD_SetConfigString: unsafe value for index %i: [%s]", index, value ? value : "(null)" );
 		return;
 	}
 	if ( result == NITMOD_CONFIG_TOO_LONG ) {

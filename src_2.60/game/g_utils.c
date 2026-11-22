@@ -96,6 +96,12 @@ int G_FindConfigstringIndex( const char *name, int start, int max, qboolean crea
 		G_Error( "G_FindConfigstringIndex: invalid range %i %i", start, max );
 		return 0;
 	}
+	/* Un nom de script de map mal forme (guillemet manquant) peut contenir un
+	 * guillemet ou un retour a la ligne : on l'ignore au lieu d'arreter le serveur. */
+	if( strchr( name, '"' ) || strchr( name, '\n' ) || strchr( name, '\r' ) ) {
+		G_Printf( "^1Warning: G_FindConfigstringIndex: ignoring unsafe name [%.60s]\n", name );
+		return 0;
+	}
 	context.start = start;
 	index = NITMOD_FindConfigIndex( name, max, create, G_ReadConfigIndex, &context, &needsWrite );
 	if( index < 0 ) {
