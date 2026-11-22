@@ -47,6 +47,10 @@ static int AccountCurrent(const accountGuard_t *guard) {
         *guard->guid && !Q_stricmp(guard->guid,identities[n].guid) && g_entities[n].client &&
         g_entities[n].client->pers.connected!=CON_DISCONNECTED;
 }
+/* Joueur deja present lors d'un changement de map : pas de nouvel accueil. */
+void G_NITMOD_AccountMarkGreeted(int n) {
+    if(n>=0 && n<MAX_CLIENTS) identities[n].greeted=1;
+}
 void G_NITMOD_AccountBegin(int n) {
     nitmodDatabaseAccount_t account;
     if(n<0 || n>=MAX_CLIENTS) return;

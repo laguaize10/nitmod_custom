@@ -1920,6 +1920,8 @@ char *ClientConnect( int clientNum, qboolean firstTime, qboolean isBot ) {
 
 	// they can connect
 	G_NITMOD_AccountReset(clientNum);
+	/* changement de map (firstTime faux) : pas de nouvel accueil gsound/gtext */
+	{ extern void G_NITMOD_AccountMarkGreeted(int n); if(!firstTime && !isBot) G_NITMOD_AccountMarkGreeted(clientNum); }
 	ent->client = level.clients + clientNum;
 	client = ent->client;
 
