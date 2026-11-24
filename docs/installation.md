@@ -10,7 +10,7 @@ All files are on the Releases page.
 
 | File | Purpose |
 | --- | --- |
-| `nitmod_custom.1.0.0.pk3` | Client and server package: mod assets and the client modules (cgame, ui) for all platforms. |
+| `nitmod_custom.1.0.1.pk3` | Client and server package: mod assets and the client modules (cgame, ui) for all platforms. |
 | `nitmod_custom.zip` | The `nitmod_custom` folder with the server configuration files (`nitmod_custom.cfg`, `CCxAC/`, `mapscripts/`, `levels.db`, `commands.db`, `votes.db`, `GeoIP.dat`). |
 | `qagame.mp.x86_64.so` | Server module, Linux x86_64. |
 | `qagame.mp.i386.so` | Server module, Linux i386. |
@@ -19,7 +19,7 @@ All files are on the Releases page.
 
 ## Client
 
-Copy `nitmod_custom.1.0.0.pk3` into the `nitmod_custom` folder of your game. Remove older Nitmod pk3 files from that folder, then start the game and select the mod.
+Copy `nitmod_custom.1.0.1.pk3` into the `nitmod_custom` folder of your game. Remove older Nitmod pk3 files from that folder, then start the game and select the mod.
 
 ## Server
 
@@ -27,7 +27,7 @@ The `nitmod_custom` folder holds the server configuration files. It replaces the
 
 1. Extract `nitmod_custom.zip` in the game folder of the server. It creates the `nitmod_custom` folder.
 2. Copy these files into the `nitmod_custom` folder:
-   - `nitmod_custom.1.0.0.pk3`
+   - `nitmod_custom.1.0.1.pk3`
    - the server module for the server platform: `qagame.mp.x86_64.so`, `qagame.mp.i386.so`, `qagame_mp_x86.dll` or `qagame_mac`
 3. Move your own settings from the old `nitmod` folder into `nitmod_custom`.
 4. Load the mod settings from your main server configuration. Open `server.cfg` or `etlserver.cfg` in the `etmain` folder and add:
@@ -68,4 +68,4 @@ The pk3 contains the mod assets from `pak/` and the client modules (cgame and ui
 tools/make_pk3.sh <folder with the modules>
 ```
 
-The package is created in `build/nitmod_custom.1.0.0.pk3`. `zip` must be installed.
+The package is created in `build/nitmod_custom.1.0.1.pk3`. `zip` must be installed.

@@ -36,7 +36,7 @@ static nitmodLegacyCvar_t legacyGameplayCvars[] = {
 	{{0},"g_mapScriptDirectory","",0}, {{0},"g_campaignFile","",0},
 	{{0},"g_censor","",0}, {{0},"g_censorNames","",0},
 	{{0},"g_censorPenalty","1",0}, {{0},"g_censorMuteTime","0",0},
-	{{0},"mod_version","custom.1.0.0",68},
+	{{0},"mod_version","custom.1.0.1",68},
 	{{0},"mod_build",NITMOD_BUILD_STRING,68},
 	{{0},"g_maxLevelLightWeapons","6",0}, {{0},"g_maxLevelBattleSense","6",0},
 	{{0},"g_maxLevelSoldier","6",0}, {{0},"g_maxLevelMedic","6",0},

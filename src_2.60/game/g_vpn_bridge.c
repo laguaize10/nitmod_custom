@@ -106,7 +106,7 @@ static void VPN_LogRefusal(int n, const char *reason)
     trap_GetUserinfo(n, userinfo, sizeof(userinfo));
     v = Info_ValueForKey(userinfo, "ip");
     Q_strncpyz(ip, (v && *v) ? v : "unknown", sizeof(ip));
-    v = Info_ValueForKey(userinfo, "n_guid");
+    v = Info_ValueForKey(userinfo, "nc_guid");
     Q_strncpyz(guid, (v && *v) ? v : "unknown", sizeof(guid));
     v = Info_ValueForKey(userinfo, "x");
     Q_strncpyz(mac, (v && *v) ? v : "00-00-00-00-00-00", sizeof(mac));

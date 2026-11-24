@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Usage: tools/make_pk3.sh <modules_dir>
-# Builds build/nitmod_custom.1.0.0.pk3 from pak/ and the client modules found in <modules_dir>.
+# Builds build/nitmod_custom.1.0.1.pk3 from pak/ and the client modules found in <modules_dir>.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODS="${1:?usage: tools/make_pk3.sh <modules_dir>}"
-OUT="$ROOT/build/nitmod_custom.1.0.0.pk3"
+OUT="$ROOT/build/nitmod_custom.1.0.1.pk3"
 
 MODULES=(
   cgame.mp.x86_64.so ui.mp.x86_64.so

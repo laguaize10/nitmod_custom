@@ -991,7 +991,7 @@ static void AdminCommandLog(int clientNum, const adminLogRequest_t *request) {
         Q_CleanStr(name);
         if (!name[0]) Q_strncpyz(name, "console", sizeof(name));
         trap_GetUserinfo(clientNum, info, sizeof(info));
-        Q_strncpyz(guid, Info_ValueForKey(info, "n_guid"), sizeof(guid));
+        Q_strncpyz(guid, Info_ValueForKey(info, "nc_guid"), sizeof(guid));
     }
     if (request->attempted)
         Com_sprintf(line, sizeof(line), "%s [%2i] [%s '%s']: attempted \"%s%s%s\"\n",
@@ -1411,7 +1411,7 @@ static int DispatchAdminCommand(int n,const char *command,adminLogRequest_t *log
         Print(n,va("^9Slot:   ^g%i\n",target));
         if(client->sess.sessionTeam==TEAM_SPECTATOR) Print(n,va("^9Team:   ^7%s\n",TeamName(TEAM_SPECTATOR)));
         else Print(n,va("^9Team:   ^7%s ^9(^7%s^9)\n",TeamName(client->sess.sessionTeam),BG_ClassnameForNumber(client->sess.playerType)));
-        Q_strncpyz(value,hasAccount?account.user.guid:Info_ValueForKey(info,"n_guid"),sizeof(value));
+        Q_strncpyz(value,hasAccount?account.user.guid:Info_ValueForKey(info,"nc_guid"),sizeof(value));
         Print(n,strlen(value)==32?va("^9NGUID:  ^g%s\n",value):"^9NGUID:  ^1INVALID\n");
         Print(n,va("^9IP:     ^g%s\n",hasAccount?account.ip:Info_ValueForKey(info,"ip")));
         Print(n,va("^9MAC:    ^g%s\n",hasAccount?account.mac:Info_ValueForKey(info,"mac")));
@@ -1435,7 +1435,7 @@ static int DispatchAdminCommand(int n,const char *command,adminLogRequest_t *log
         platform="unknown";
 #endif
         Print(n,"^9-- Mod informations\n");
-        Print(n," ^9Version : ^7N^1!^7tmod ^gcustom.1.0.0\n");
+        Print(n," ^9Version : ^7N^1!^7tmod ^gcustom.1.0.1\n");
         Print(n," ^9Website : ^getmods.net \n");
         Print(n,va(" ^9Build : ^g%s %s\n",platform,__DATE__));
         Print(n,va(" ^9SQLite version : ^g%s\n",sqlite3_libversion()));
@@ -1561,7 +1561,7 @@ static int DispatchAdminCommand(int n,const char *command,adminLogRequest_t *log
             long long expires=(long long)timestamp+duration;
             if(!G_NITMOD_ClientAccount(target,&account)) {
                 char userinfo[MAX_INFO_STRING];memset(&account,0,sizeof(account));trap_GetUserinfo(target,userinfo,sizeof(userinfo));
-                Q_strncpyz(account.user.guid,Info_ValueForKey(userinfo,"n_guid"),sizeof(account.user.guid));
+                Q_strncpyz(account.user.guid,Info_ValueForKey(userinfo,"nc_guid"),sizeof(account.user.guid));
                 Q_strncpyz(account.ip,Info_ValueForKey(userinfo,"ip"),sizeof(account.ip));
                 Q_strncpyz(account.mac,Info_ValueForKey(userinfo,"mac"),sizeof(account.mac));
             }

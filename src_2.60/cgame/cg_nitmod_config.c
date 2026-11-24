@@ -376,7 +376,7 @@ void NITMOD_ReadNKey(void) {
 	char encoded[44], guid[33];
 	const char *failure = "file unavailable in game filesystem";
 	int length;
-	trap_Cvar_Set("n_guid", "");
+	trap_Cvar_Set("nc_guid", "");
 	length = trap_FS_FOpenFile("nckey.dat", &file, FS_READ);
 	/* Original decode64 stops at '='. A valid 32-byte identity occupies the
 	 * first 44 encoded bytes; existing files may have trailing data. Read
@@ -386,14 +386,14 @@ void NITMOD_ReadNKey(void) {
 		trap_FS_Read(encoded, sizeof(encoded), file);
 		trap_FS_FCloseFile(file);
 		if(NITMOD_DecodeNKey(encoded, sizeof(encoded), guid)) {
-			trap_Cvar_Set("n_guid", guid);
+			trap_Cvar_Set("nc_guid", guid);
 			return;
 		}
 	} else if(file) {
 		failure = "file too short (need at least 44 encoded bytes)";
 		trap_FS_FCloseFile(file);
 	} else if(length < 0 && NITMOD_GenerateMissingNKey(guid)) {
-		trap_Cvar_Set("n_guid", guid);
+		trap_Cvar_Set("nc_guid", guid);
 		return;
 	}
 	if(!warned) {
@@ -705,7 +705,7 @@ static nitmodForcedCvar_t nitmodForcedCvars[64];
 static int nitmodForcedCvarCount;
 
 static void NITMOD_ForceCvarCommand(void) {
-	static const char *protectedNames[] = { "cl_profile", "x", "name", "sensitivity", "n_guid" };
+	static const char *protectedNames[] = { "cl_profile", "x", "name", "sensitivity", "nc_guid" };
 	char name[256], value[256];
 	int i;
 	if(cg.demoPlayback || trap_Argc() != 3 || nitmodForcedCvarCount >= 64) return;

@@ -5,6 +5,14 @@
 
 
 ====================================================
+[ nitmod_custom.1.0.1 - Nov. 24th 2026 ]
+====================================================
+* Level and XP are no longer lost when switching between N!tmod and nitmod_custom: the player
+  identifier cvar is now nc_guid (it was n_guid, shared with N!tmod)
+~ Version number changed from 1.0.0 to 1.0.1
+
+
+====================================================
 [ nitmod_custom.1.0.0 - Nov. 9th 2026 ]
 ====================================================
 Unofficial custom version based on N!tmod 2.3.5 (not an official N!tmod release).

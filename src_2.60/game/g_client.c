@@ -1706,7 +1706,7 @@ void ClientUserinfoChanged( int clientNum ) {
         /* n_guid recu apres ClientBegin (1re connexion de la session) : comme l original, on attribue le niveau admin maintenant */
         { extern void G_SetDefaultLevel(gentity_t *e, int noSave); const char *lg = G_NITMOD_AccountGuid(clientNum); if(client->pers.connected == CON_CONNECTED && !g_entities[clientNum].nitmodAdminUser && lg && strlen(lg) == 32) G_SetDefaultLevel(&g_entities[clientNum], 1); }
 #endif
-	G_NITMOD_GlobalStatsRequest(clientNum,Info_ValueForKey(userinfo,"n_guid"));
+	G_NITMOD_GlobalStatsRequest(clientNum,Info_ValueForKey(userinfo,"nc_guid"));
 	databaseMuted=G_NITMOD_AccountMuted(clientNum);
 	for( i = 0; i < SK_NUM_SKILLS; i++ ) {
 		Q_strcat( skillStr, sizeof(skillStr), va("%i",client->sess.skill[i]) );

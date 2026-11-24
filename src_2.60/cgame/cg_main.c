@@ -318,7 +318,7 @@ typedef struct {
 } cvarTable_t;
 
 cvarTable_t		cvarTable[] = {
-	{ NULL, "n_guid", "", CVAR_USERINFO | CVAR_ROM | CVAR_NORESTART },
+	{ NULL, "nc_guid", "", CVAR_USERINFO | CVAR_ROM | CVAR_NORESTART },
 	{ &cg_pmSounds, "cg_pmSounds", "1", CVAR_ARCHIVE },
 	{ &cg_pmColor, "cg_pmColor", "^7", CVAR_ARCHIVE },
 	{ &cg_pingColors, "cg_pingColors", "1", CVAR_ARCHIVE },

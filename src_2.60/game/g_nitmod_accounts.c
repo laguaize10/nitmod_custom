@@ -147,7 +147,7 @@ const char *G_NITMOD_DatabaseBanReason(const char *userinfo) {
     static char reason[1024]; char guid[64],ip[64],duration[64]; nitmodDatabasePenalty_t penalty;
     qtime_t now; int rc,time;
     if(NITMOD_DBUserCount()<0) return NULL;
-    Q_strncpyz(guid,Info_ValueForKey(userinfo,"n_guid"),sizeof(guid));
+    Q_strncpyz(guid,Info_ValueForKey(userinfo,"nc_guid"),sizeof(guid));
     Q_strncpyz(ip,Info_ValueForKey(userinfo,"ip"),sizeof(ip));
     time=trap_RealTime(&now)-946490400;
     rc=PenaltyCheck(0,ip,guid,time,&penalty);
@@ -341,7 +341,7 @@ static void UserinfoReady(int success,const void *opaque) {
         G_LogPrintf("[SQLite] Failed to load client account %d\n",n); return;
     }
     Q_strncpyz(userinfo,identities[n].userinfo,sizeof(userinfo));
-    if(Q_stricmp(guard->guid,Info_ValueForKey(userinfo,"n_guid"))) {
+    if(Q_stricmp(guard->guid,Info_ValueForKey(userinfo,"nc_guid"))) {
         G_NITMOD_AccountReset(n); trap_DropClient(n,"Your NGUID has changed",0); return;
     }
     { const char *ban=G_NITMOD_DatabaseBanReason(userinfo);
@@ -365,8 +365,8 @@ int G_NITMOD_AccountUserinfo(int n,const char *userinfo) {
     int i;
     if(n<0 || n>=MAX_CLIENTS || !userinfo) return 0;
     ent=&g_entities[n]; if(!ent->client) return 1;
-    if((ent->r.svFlags&SVF_BOT) && ((g_OmniBotFlags.integer&1) || !*Info_ValueForKey(userinfo,"n_guid"))) return 1;
-    Q_strncpyz(guid,Info_ValueForKey(userinfo,"n_guid"),sizeof(guid));
+    if((ent->r.svFlags&SVF_BOT) && ((g_OmniBotFlags.integer&1) || !*Info_ValueForKey(userinfo,"nc_guid"))) return 1;
+    Q_strncpyz(guid,Info_ValueForKey(userinfo,"nc_guid"),sizeof(guid));
     if(!*guid) {
         if(*identities[n].guid) { G_NITMOD_AccountReset(n); trap_DropClient(n,"Your NGUID has changed",0); return 0; }
         if(!identities[n].requested) { trap_SendServerCommand(n,"getnguid"); identities[n].requested=1; }

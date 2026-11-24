@@ -1936,7 +1936,7 @@ public:
 		{
 		        char nguid[40];
 		        Com_sprintf(nguid, sizeof(nguid), "000000000000000000000000BOT%05d", num);
-		        Info_SetValueForKey(userinfo, "n_guid", nguid);
+		        Info_SetValueForKey(userinfo, "nc_guid", nguid);
 		}
 
 		trap_SetUserinfo(num, userinfo);
