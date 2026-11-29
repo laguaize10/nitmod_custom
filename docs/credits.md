@@ -42,6 +42,6 @@ The source tree includes components under their own licenses, such as Lua, SQLit
 
 ## License boundaries and provenance gaps
 
-- The status of the Nitmod-specific behavior reconstructed here has not been confirmed with the original authors.
-- Per-file licenses and the license of retained Enemy Territory SDK code must be reviewed before any public release.
+- The original N!tmod authors have not approved this reconstruction; the lead programmer has not answered. Rights holders with a concern can open an issue in this repository.
+- Per-file licenses and the license of retained Enemy Territory SDK code have not all been reviewed.
 - Original notices remain authoritative for every component.
