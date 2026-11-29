@@ -1435,7 +1435,7 @@ static int DispatchAdminCommand(int n,const char *command,adminLogRequest_t *log
         platform="unknown";
 #endif
         Print(n,"^9-- Mod informations\n");
-        Print(n," ^9Version : ^7N^1!^7tmod ^gcustom.1.0.1\n");
+        Print(n," ^9Version : ^7N^1!^7tmod ^gcustom.1.0.2\n");
         Print(n," ^9Website : ^getmods.net \n");
         Print(n,va(" ^9Build : ^g%s %s\n",platform,__DATE__));
         Print(n,va(" ^9SQLite version : ^g%s\n",sqlite3_libversion()));

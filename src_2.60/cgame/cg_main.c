@@ -2954,6 +2954,7 @@ void CG_Init( int serverMessageNum, int serverCommandSequence, int clientNum, qb
 
 	/* A Nitmod server sends extensions only after this explicit handshake. */
 	NITMOD_AdvertiseCapabilities();
+	NITMOD_ReadNKey();
 	NITMOD_BeginOriginalSession();
 	CG_NitmodMigrateAltWeaponBindings();
 

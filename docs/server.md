@@ -10,7 +10,7 @@ The mod folder is `nitmod_custom` and the server is started with `+set fs_game n
 
 | File | Purpose |
 | --- | --- |
-| `nitmod_custom.1.0.1.pk3` | Mod package. |
+| `nitmod_custom.1.0.2.pk3` | Mod package. |
 | `qagame.mp.x86_64.so`, `qagame.mp.i386.so`, `qagame_mp_x86.dll`, `qagame_mac` | Server module of your platform. |
 | `nitmod_custom.cfg` | Mod settings. |
 | `CCxAC/` | Anti-cheat rule files (see [ccxac.md](ccxac.md)). |

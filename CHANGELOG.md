@@ -5,6 +5,13 @@
 
 
 ====================================================
+[ nitmod_custom.1.0.2 - Nov. 29th 2026 ]
+====================================================
+* Fixed the delayed admin greeting sound and message when joining a server
+~ Version number changed from 1.0.1 to 1.0.2
+
+
+====================================================
 [ nitmod_custom.1.0.1 - Nov. 24th 2026 ]
 ====================================================
 * Level and XP are no longer lost when switching between N!tmod and nitmod_custom: the player
