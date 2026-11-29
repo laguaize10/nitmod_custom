@@ -32,9 +32,13 @@ The original N!tmod credits also thank YCN-Hosting (test server hosting), bug re
 
 Enemy Territory technology and SDK code belong to id Software, Splash Damage and Activision. Retained SDK code keeps its original notices and license.
 
+## ET Legacy
+
+The scoreboard (TAB screen) is inspired by the ET Legacy mod (https://www.etlegacy.com).
+
 ## Third-party components
 
-The source tree includes components under their own licenses, such as Lua and SQLite. Their original notices remain authoritative.
+The source tree includes components under their own licenses, such as Lua, SQLite and Omni-bot. Their original notices remain authoritative.
 
 ## License boundaries and provenance gaps
 

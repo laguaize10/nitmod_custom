@@ -20,6 +20,10 @@ This repository does not contain the game data of Wolfenstein: Enemy Territory (
 
 Lua, SQLite and Omni-bot are used under their own licenses. Their original notices remain authoritative. The credits for these and other components are in [docs/credits.md](docs/credits.md).
 
+## ET Legacy
+
+The scoreboard (TAB screen) is inspired by the ET Legacy mod.
+
 ## Original N!tmod
 
 This repository does not contain the original N!tmod source code or binaries.

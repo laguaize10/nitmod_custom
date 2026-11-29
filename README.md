@@ -115,9 +115,10 @@ cmake --build build/x86_64 -j4
 | **N!trox\***, **Nico$**, **77Killer** | Original N!tmod development. |
 | **id Software, Splash Damage, Activision** | [Enemy Territory technology and source](https://github.com/id-Software/Enemy-Territory). |
 | **Omni-bot contributors** | [Omni-bot](https://github.com/jswigart/omni-bot) bot framework used for the bots. |
+| **ET Legacy** | The scoreboard (TAB screen) is inspired by the ET Legacy mod. |
 | **Lua and SQLite authors** | Scripting and database components bundled in the source tree. |
 
-Special thanks to YCN-Hosting, to everyone who reported bugs and gave new ideas, and to the NoQuarter and ETPub teams. The [full credits and provenance](docs/credits.md) list every contributor and the license boundaries.
+Special thanks to YCN-Hosting, to everyone who reported bugs and gave new ideas, to blINk, and to the NoQuarter and ETPub teams. The [full credits and provenance](docs/credits.md) list every contributor and the license boundaries.
 
 ## License
 
