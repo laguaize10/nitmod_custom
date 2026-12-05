@@ -25,6 +25,8 @@ The rule files are in the `CCxAC` folder of `nitmod_custom.zip`, to be placed in
 | `ccxac_forcecvar.cfg` | `n_CCxAC_ForceCvarFile` | Cvars forced on clients: `forcecvar <cvar> <value>` for an exact value, `sv_cvar <cvar> IN <min> <max>` for an allowed range, `sv_cvar <cvar> EQ <value>` for a required value. |
 | `ccxac_cvarscan.cfg` | | Known cheat cvars with the action to take: `cvar_name,action` (`kick`, `ban` or `log`). |
 
+In the provided `ccxac_cvars.cfg`, lines ending in `NULL` are inactive. To enable one, replace ` NULL` with `,kick`, `,ban` or `,log` (for example, `cvar_hope NULL` becomes `cvar_hope,kick`). A line without a comma is ignored.
+
 At runtime the server creates a second `CCxAC` folder in the mod folder of the engine home path, with the player screenshots and `CCxAC_Violations.log`. See [installation.md](installation.md#ccxac-folders).
 
 ## Cheat database rules

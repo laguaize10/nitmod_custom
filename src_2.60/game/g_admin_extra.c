@@ -33,7 +33,7 @@ static const struct { const char *name; const char *desc; const char *syntax; } 
 };
 
 void G_NITMOD_OmniBotCaptureDefaults(void);
-void G_NITMOD_OmniBotCaptureBotwar(void);
+void G_NITMOD_OmniBotCaptureBotwar(int disabling);
 
 static const struct { const char *name; const char *message; int difficulty; int moveskill; } botLevels[5] = {
     {"botsveryeasy", "The bots are very easy", 2, 2},
@@ -275,7 +275,7 @@ int G_extra_run(gentity_t *ent, const char *name, int skiparg)
         !Q_stricmp(name, "axisflagsoff") || !Q_stricmp(name, "alliesflagsoff"))
         return FlagsCommand(ent, name, argc, argv);
     if (!Q_stricmp(name, "botwar")) {
-        G_NITMOD_OmniBotCaptureBotwar();
+        G_NITMOD_OmniBotCaptureBotwar(argc == 2 && atoi(argv[1]) == -1);
         if (argc == 2 && atoi(argv[1]) == -1) { trap_SendConsoleCommand(EXEC_APPEND, "bot botwar -1\n"); return 1; }
         if (argc < 4) { Out(ent, "^g!botwar ^9<botTeam> <humanTeam> <botsPerHuman> (1=Allies 2=Axis Usage: !botwar 1 2 3) <botwaroff = !botwar -1>^7\n"); return 1; }
         trap_SendConsoleCommand(EXEC_APPEND, va("bot botwar %d %d %d\n", atoi(argv[1]), atoi(argv[2]), atoi(argv[3])));

@@ -5,6 +5,14 @@
 
 
 ====================================================
+[ nitmod_custom.1.0.3 - Dec. 5th 2026 ]
+====================================================
+* Fixed chat messages containing '=', '%' or accented characters being sent twice or displayed as codes
+* Fixed bots being removed and re-added during warmup when a map config runs 'botwar -1' while botwar is already off
+~ Version number changed from 1.0.2 to 1.0.3
+
+
+====================================================
 [ nitmod_custom.1.0.2 - Nov. 29th 2026 ]
 ====================================================
 * Fixed the delayed admin greeting sound and message when joining a server

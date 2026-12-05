@@ -33,7 +33,7 @@ int G_shrubbot_spec999(gentity_t *ent, int skiparg)
 }
 
 /* !about : DAT_00328a2c = "2.3.6" (relevé dans le binaire, selon le brouillon) */
-#define NITMOD_VERSION "custom.1.0.2"
+#define NITMOD_VERSION "custom.1.0.3"
 
 int G_shrubbot_about(gentity_t *ent, int skiparg)
 {

@@ -1780,7 +1780,12 @@ void G_SayTo( gentity_t *ent, gentity_t *other, int mode, int color, const char 
 			}
 		}
 
-		trap_SendServerCommand( other-g_entities, va("%s \"%s%c%c%s\" %i %i", mode == SAY_TEAM || mode == SAY_BUDDY ? "tchat" : "chat", name, Q_COLOR_ESCAPE, color, message, (int)(ent-g_entities), localize ));
+		{
+			/* Original G_SayTo: encode again, or the engine turns '%' into '.'. */
+			char escaped[MAX_STRING_CHARS];
+			const char *sent = NITMOD_EncodeText(message, escaped, sizeof(escaped)) ? escaped : message;
+			trap_SendServerCommand( other-g_entities, va("%s \"%s%c%c%s\" %i %i", mode == SAY_TEAM || mode == SAY_BUDDY ? "tchat" : "chat", name, Q_COLOR_ESCAPE, color, sent, (int)(ent-g_entities), localize ));
+		}
 		/* Original G_SayTo: every recipient that passed the filters also gets the chat event. */
 		Bot_Event_ChatMessage( other - g_entities, ent, mode, message );
 	}
@@ -1978,7 +1983,15 @@ void G_Say( gentity_t *ent, gentity_t *target, int mode, const char *chatText ) 
 	qboolean	localize = qfalse;
 	char		*loc;
 
-	Q_strncpyz(filtered, chatText, sizeof(filtered));
+	{
+		/* Original G_Say: decode the "=XY" chat protocol before logging. */
+		char decoded[MAX_STRING_CHARS];
+		char *c;
+		Q_strncpyz(decoded, chatText, sizeof(decoded));
+		NITMOD_DecodeText(decoded);
+		for(c = decoded; *c; ++c) if(*c == '"') *c = '\'';
+		Q_strncpyz(filtered, decoded, sizeof(filtered));
+	}
 	if(!G_NITMOD_AdminPrivilege((int)(ent - g_entities), "nocensorflood") &&
 		G_NITMOD_CensorText("g_censor", filtered, sizeof(filtered))) {
 		G_NITMOD_ApplyCensorPenalty(ent);

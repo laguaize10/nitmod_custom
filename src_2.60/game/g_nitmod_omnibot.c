@@ -267,9 +267,19 @@ static void OmniBotRestoreDifficulty(void) {
 
 /* !botwar : Omni-bot reecrit [Versus] de omni-bot.cfg. A la premiere utilisation on memorise
  * les valeurs d'origine du proprietaire (cvar nitmod_botwardefaults), puis on les remet a chaque map. */
-void G_NITMOD_OmniBotCaptureBotwar(void) {
+void G_NITMOD_OmniBotCaptureBotwar(int disabling) {
         char saved[48];
         int team = -1, human = 2, per = 10;
+
+        /* "botwar -1" alors que botwar est deja coupe (cfg de map) : rien ne change,
+         * donc rien a restaurer et pas de retrait des bots a la map suivante. */
+        if (disabling) {
+                int current = -1;
+                OmniBotReadCfgValue("Versus", "BotTeam", &current);
+                if (current == -1) {
+                        return;
+                }
+        }
 
         {
                 int mb;

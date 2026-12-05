@@ -2503,7 +2503,7 @@ static void CG_ServerCommand( void ) {
 		}
 
 		Q_strncpyz(decoded, s, sizeof(decoded));
-		if (NITMOD_UsesOriginalProtocol()) NITMOD_DecodeText(decoded);
+		NITMOD_DecodeText(decoded);
 		Q_strncpyz( text, decoded, MAX_SAY_TEXT );
 		CG_RemoveChatEscapeChar( text );
 		CG_AddToTeamChat( text, atoi( CG_Argv( 2 ) ) );
@@ -2526,7 +2526,7 @@ static void CG_ServerCommand( void ) {
 			s = CG_Argv( 1 );
 		}
 
-		if (NITMOD_UsesOriginalProtocol()) {
+		{
 			Q_strncpyz(decoded, s, sizeof(decoded));
 			NITMOD_DecodeText(decoded);
 			s = decoded;

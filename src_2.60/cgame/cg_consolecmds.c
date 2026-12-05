@@ -1194,7 +1194,7 @@ qboolean CG_ConsoleCommand( void ) {
 			if ( need_escape( text ) ) {
 				trap_SendClientCommand( va( "%s \"%s\"\n", cmd,
 					escape_string( text ) ) );
-				return qfalse;
+				return qtrue;
 			}
 		}
 	}

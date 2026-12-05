@@ -6,7 +6,7 @@ Nitmod Custom is an unofficial community reconstruction and continuation of Nitm
 
 | Contributor | Contribution |
 | --- | --- |
-| **La-Co@sT** | Maintainer of nitmod_custom 1.0.2 (based on N!tmod 2.3.5): added administrator commands, modernized and customized the on-screen visuals, replaced NxAC with CCxAC. |
+| **La-Co@sT** | Maintainer of nitmod_custom 1.0.3 (based on N!tmod 2.3.5): added administrator commands, modernized and customized the on-screen visuals, replaced NxAC with CCxAC. |
 | **ETc\|#.Jay.#** | Author of JxAC, the anti-cheat code CCxAC is built from. |
 
 Support and future updates: clan-coast.fr/nitmod_custom.php

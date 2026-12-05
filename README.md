@@ -4,7 +4,7 @@
 
 Nitmod Custom recreates the N!tmod-specific game, client and UI modules (qagame, cgame, ui). **This repository does not contain the original N!tmod source code or binaries.** Its behavior has been rebuilt through binary analysis, comparison with the original mod and new source implementation. Retained Enemy Territory SDK code and third-party components remain credited to their respective authors.
 
-Current version: **nitmod_custom 1.0.2**, based on N!tmod 2.3.5. This community project is independent of the original N!tmod authors and of the original Enemy Territory developers. It is not an official release and makes no claim of complete behavioral parity.
+Current version: **nitmod_custom 1.0.3**, based on N!tmod 2.3.5. This community project is independent of the original N!tmod authors and of the original Enemy Territory developers. It is not an official release and makes no claim of complete behavioral parity.
 
 ## Play and configure
 
@@ -66,7 +66,7 @@ The [Releases page](../../releases) provides:
 
 | File | Purpose |
 | --- | --- |
-| `nitmod_custom.1.0.2.pk3` | Client and server package with the mod assets and the client modules for all platforms. |
+| `nitmod_custom.1.0.3.pk3` | Client and server package with the mod assets and the client modules for all platforms. |
 | `nitmod_custom.zip` | The `nitmod_custom` server folder with the configuration files. |
 | `qagame.mp.x86_64.so` | Server module, Linux x86_64. |
 | `qagame.mp.i386.so` | Server module, Linux i386. |

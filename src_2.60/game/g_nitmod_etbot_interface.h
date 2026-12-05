@@ -15,7 +15,7 @@
 #define OMNIBOT_NAME "Omni-Bot:etmain" //cs: this appears to be unused
 
 #define OMNIBOT_MODNAME GAMEVERSION
-#define OMNIBOT_MODVERSION "nitmod_custom.1.0.2"
+#define OMNIBOT_MODVERSION "nitmod_custom.1.0.3"
 
 //////////////////////////////////////////////////////////////////////////
 // g_OmniBotFlags bits

@@ -64,10 +64,10 @@ menuDef {
 
 	CREDIT( 300, 26, 640, 80, "^7N^1!^7TMOD ^gCUSTOM CREDITS", .38, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
 	
-	CREDIT( 300, 62, 640, 80, "^1- ^7nitmod_custom.1.0.2 ^1-", .26, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
+	CREDIT( 300, 62, 640, 80, "^1- ^7nitmod_custom.1.0.3 ^1-", .26, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER, ITEM_ALIGN_CENTER )
 
 	CREDIT( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+36, 500, 12, "^0La-^QC^xo^/@^rs^ET", .3, ITEM_ALIGN_CENTER, 250, 8 )
-	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+54, 500, 12, "^g(Maintainer of nitmod_custom.1.0.2, based on N!tmod 2.3.5)", .2, ITEM_ALIGN_CENTER, 250, 8 )
+	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+54, 500, 12, "^g(Maintainer of nitmod_custom.1.0.3, based on N!tmod 2.3.5)", .2, ITEM_ALIGN_CENTER, 250, 8 )
 	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+68, 500, 12, "^g(Added administrator commands)", .2, ITEM_ALIGN_CENTER, 250, 8 )
 	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+82, 500, 12, "^g(Modernized and customized the on-screen visuals)", .2, ITEM_ALIGN_CENTER, 250, 8 )
 	LABELWHITE( (0.5*WINDOW_WIDTH)-250, CREDITS_Y+96, 500, 12, "^g(The NxAC anti-cheat is no longer available in this version: replaced by CCxAC)", .2, ITEM_ALIGN_CENTER, 250, 8 )
