@@ -4897,19 +4897,24 @@ void CG_DrawActive( stereoFrame_t stereoView ) {
 
 	if ( cg.showGameView ) {
  		float x, y, w, h;
+		nitmodHudAnchor_t previousAnchor = CG_NitmodHudAnchor(NITMOD_HUD_CENTER);
  		x = LIMBO_3D_X;
  		y = LIMBO_3D_Y;
  		w = LIMBO_3D_W;
  		h = LIMBO_3D_H;
 
  		CG_AdjustFrom640( &x, &y, &w, &h );
+		CG_NitmodHudAnchor(previousAnchor);
 
  		cg.refdef_current->x = x;
  		cg.refdef_current->y = y;
  		cg.refdef_current->width = w;
  		cg.refdef_current->height = h;
 
- 		CG_Letterbox( (LIMBO_3D_W/640.f)*100, (LIMBO_3D_H/480.f)*100, qfalse );
+ 		if(NITMOD_UsesNitmodHud() && cgs.glconfig.vidWidth > 0)
+ 			CG_Letterbox( w * 100.f / cgs.glconfig.vidWidth, (LIMBO_3D_H/480.f)*100, qfalse );
+ 		else
+ 			CG_Letterbox( (LIMBO_3D_W/640.f)*100, (LIMBO_3D_H/480.f)*100, qfalse );
 	}
 
 	CG_ShakeCamera();		// NERVE - SMF

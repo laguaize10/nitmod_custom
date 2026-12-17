@@ -52,7 +52,7 @@ menuDef {
 		name		"colour"
 		rect		0 0 $evalint(_WINDOW_WIDTH) 480
 		style		WINDOW_STYLE_FILLED
-		backcolor	.70 .63 .49 1
+		backcolor	.039 .05 .071 1
 		visible		1
 		decoration
 	}
@@ -61,7 +61,7 @@ menuDef {
 		name		"clouds"
 		rect		0 0 $evalint(_WINDOW_WIDTH) 480
 		style		WINDOW_STYLE_SHADER
-		background	"ui/assets/et_clouds"
+		background	"ui/assets/nc_bg"
 		visible		1
 		decoration
 	}

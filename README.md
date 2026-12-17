@@ -4,7 +4,7 @@
 
 Nitmod Custom recreates the N!tmod-specific game, client and UI modules (qagame, cgame, ui). **This repository does not contain the original N!tmod source code or binaries.** Its behavior has been rebuilt through binary analysis, comparison with the original mod and new source implementation. Retained Enemy Territory SDK code and third-party components remain credited to their respective authors.
 
-Current version: **nitmod_custom 1.0.3**, based on N!tmod 2.3.5. This community project is independent of the original N!tmod authors and of the original Enemy Territory developers. It is not an official release and makes no claim of complete behavioral parity.
+Current version: **nitmod_custom 1.0.4**, based on N!tmod 2.3.5. This community project is independent of the original N!tmod authors and of the original Enemy Territory developers. It is not an official release and makes no claim of complete behavioral parity.
 
 ## Play and configure
 
@@ -16,6 +16,7 @@ Nitmod Custom requires Wolfenstein: Enemy Territory 2.60b or a compatible engine
 - [CCxAC anti-cheat](docs/ccxac.md)
 - [Bots](docs/bots.md)
 - [Interface and HUD](docs/interface.md)
+- [Menu editor (your own menu tabs)](docs/menu-editor.md)
 - [Cvar reference](docs/cvars.md)
 - [Changelog, including the original N!tmod history](CHANGELOG.md)
 - [Troubleshooting](docs/troubleshooting.md)
@@ -29,7 +30,8 @@ Nitmod Custom requires Wolfenstein: Enemy Territory 2.60b or a compatible engine
 - **Screenshots on demand**: `!ss` takes a screenshot of a player with CCxAC.
 - **Compass** moved to the top left of the screen and enlarged.
 - **`!help`** grouped in colored categories.
-- **Custom interface**: custom credits menu, custom logo and an updated loading screen.
+- **New interface design**: anthracite and brass menus, Server Info, loading and download screens, Limbo, scoreboard, end-of-map screens, new fonts and logo, and complete system options pages (see [interface.md](docs/interface.md)).
+- **Menu editor**: add your own tabs to the main menu and to the in-game menu from a web page, without editing menu files (see [menu-editor.md](docs/menu-editor.md)).
 - **Server browser**: Nitmod servers are recognized by their mod folder name, and servers running CCxAC can be filtered.
 
 See the [changelog](CHANGELOG.md) for the full list of Added, Fixed, Modified and Removed entries.
@@ -40,7 +42,53 @@ See the [changelog](CHANGELOG.md) for the full list of Added, Fixed, Modified an
 
 ![Loading screen](docs/images/loading.png)
 
-*The server feature icons and the `N!tmod custom` label.*
+*Map picture, welcome text, server feature icons and progress bar.*
+
+### Download screen
+
+![Download screen](docs/images/download.jpg)
+
+*File name, speed, downloaded size and remaining time.*
+
+### N!tmod options menu
+
+![N!tmod options menu](docs/images/menu-nitmod-options.jpg)
+
+*The `N!tmod custom` menu, reached from OPTIONS.*
+
+### System page
+
+![System page](docs/images/menu-system.jpg)
+
+*Display, quality, audio, network and download settings on one page.*
+
+### Limbo menu
+
+![Limbo menu](docs/images/limbo.jpg)
+
+*Command map, player setup, classes and objectives.*
+
+### Map vote and end of map
+
+![Map vote](docs/images/mapvote.jpg)
+
+![End of map scoreboard](docs/images/endmap-scoreboard.jpg)
+
+*The map vote and the scoreboard shown at the end of the map.*
+
+### Custom menu tabs
+
+![MAIN menu with a custom MINIMIZE tab](docs/images/menu-custom-tab.jpg)
+
+![Menu editor](docs/images/menu-editor.png)
+
+*Server owners can add their own tabs with the [menu editor](docs/menu-editor.md). Here, a MINIMIZE tab added to the in-game menu.*
+
+### Scoreboard (TAB)
+
+![Scoreboard](docs/images/scoreboard-tab.jpg)
+
+*Mission time, map name, team totals, classes, ranks, K/D, XP and ping, with the bot country flags.*
 
 ### Scoreboard with bot country flags
 
@@ -66,7 +114,7 @@ The [Releases page](../../releases) provides:
 
 | File | Purpose |
 | --- | --- |
-| `nitmod_custom.1.0.3.pk3` | Client and server package with the mod assets and the client modules for all platforms. |
+| `nitmod_custom.1.0.4.pk3` | Client and server package with the mod assets and the client modules for all platforms. |
 | `nitmod_custom.zip` | The `nitmod_custom` server folder with the configuration files. |
 | `qagame.mp.x86_64.so` | Server module, Linux x86_64. |
 | `qagame.mp.i386.so` | Server module, Linux i386. |

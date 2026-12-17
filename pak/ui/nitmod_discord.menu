@@ -43,7 +43,7 @@ menuDef
 		rect		0 0 640 480
 		style		WINDOW_STYLE_GRADIENT
 		//background	"ui/assets/fadebox.tga"
-		backcolor	0.01 0.01 0.01 .95
+		backcolor	.06 .07 .10 .95
 		visible		1
 		decoration
 	}
@@ -53,9 +53,9 @@ menuDef
 		group		GROUP_NAME
 		rect		0 0 WINDOW_WIDTH WINDOW_HEIGHT
 		style		WINDOW_STYLE_GRADIENT
-		backcolor	0.01 0.01 0.01 .95
+		backcolor	.06 .07 .10 .95
 		border		WINDOW_BORDER_KCGRADIENT
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}

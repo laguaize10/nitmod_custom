@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 **Nitmod Custom version**
-For example: nitmod_custom 1.0.3
+For example: nitmod_custom 1.0.4
 
 **Engine and version**
 For example: ET 2.60b or ET: Legacy 2.83.2

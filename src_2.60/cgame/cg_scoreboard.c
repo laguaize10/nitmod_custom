@@ -95,8 +95,8 @@ static qboolean CG_NitmodDrawCountryFlag(float x, float y, const clientInfo_t *c
 
 #define	SCOREBOARD_WIDTH	(31*BIGCHAR_WIDTH)
 
-vec4_t clrUiBack = { 0.f, 0.f, 0.f, .6f };
-vec4_t clrUiBar = { .16f, .2f, .17f, .8f };
+vec4_t clrUiBack = { .039f, .047f, .067f, .88f };
+vec4_t clrUiBar = { .055f, .066f, .09f, .95f };
 
 /*
 =================
@@ -120,6 +120,8 @@ int WM_DrawObjectives( int x, int y, int width, float fade ) {
 	int tempy, rows;
 	int msec, mins, seconds, tens; // JPW NERVE
 	vec4_t tclr =	{ 0.6f,		0.6f,		0.6f,		1.0f };
+	vec4_t ncDim = { .45f, .49f, .56f, 1.f }, ncWhite = { .96f, .95f, .93f, 1.f }, ncLineV = { .15f, .18f, .23f, 1.f };
+	qboolean ncl = NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer;
 
 	if ( cg.snap->ps.pm_type == PM_INTERMISSION ) {
 		const char *s, *buf, *shader = NULL, *flagshader = NULL, *nameshader = NULL;
@@ -202,10 +204,10 @@ int WM_DrawObjectives( int x, int y, int width, float fade ) {
 		rows = 1;
 
 		{
-                int barH = ( NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer ) ? 33 : 21;
+                int barH = ( NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer ) ? 38 : 21;
                 CG_FillRect( x-5, y-2, width+5, barH, clrUiBack );
                 CG_FillRect( x-5, y-2, width+5, barH, clrUiBar );
-                CG_DrawRect_FixedBorder( x-5, y-2, width+5, barH, 1, colorBlack );
+                CG_DrawRect_FixedBorder( x-5, y-2, width+5, barH, 1, ncLineV );
         }
 
 		y += SMALLCHAR_HEIGHT * ( rows - 1 );
@@ -232,12 +234,26 @@ int WM_DrawObjectives( int x, int y, int width, float fade ) {
 			s = va( "%s   %2.0f:%i%i", CG_TranslateString( "MISSION TIME:" ), (float)mins, tens, seconds ); // float cast to line up with reinforce time
 		}
 
-		CG_Text_Paint_Ext( x, y + 13, 0.25f, 0.25f, tclr, s, 0, 0, 0, &cgs.media.limboFont1 );
-                if ( ( NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer ) && cgs.gamestate == GS_PLAYING && cgs.timelimit > 0.0f && msec >= 0 ) {
-                        int rs = (int)( cgs.timelimit * 60.f ), rm = rs / 60;
-                        rs -= rm * 60;
-                        CG_Text_Paint_Ext( x + CG_Text_Width_Ext( s, 0.25f, 0, &cgs.media.limboFont1 ), y + 13, 0.19f, 0.19f, tclr, va( " / %2i:%02i", rm, rs ), 0, 0, 0, &cgs.media.limboFont1 );
-                }
+		if ( ncl ) {
+			const char *val;
+			if ( cgs.gamestate == GS_PLAYING && !( msec < 0 && cgs.timelimit > 0.0f ) ) {
+				val = va( "%i:%i%i", mins, tens, seconds );
+			} else {
+				const char *c = strrchr( s, ':' );
+				val = c ? c + 1 : s;
+				while ( *val == ' ' ) val++;
+			}
+			CG_Text_Paint_Ext( x + 6, y + 8, 0.15f, 0.15f, ncDim, "MISSION TIME", 0, 0, 0, &cgs.media.limboFont1 );
+			CG_Text_Paint_Ext( x + 6, y + 31, 0.36f, 0.36f, ncWhite, val, 0, 0, 0, &cgs.media.limboFont1 );
+			if ( cgs.gamestate == GS_PLAYING && cgs.timelimit > 0.0f && msec >= 0 ) {
+				float vw = CG_Text_Width_Ext( val, 0.36f, 0, &cgs.media.limboFont1 );
+				int rs = (int)( cgs.timelimit * 60.f ), rm = rs / 60;
+				rs -= rm * 60;
+				CG_Text_Paint_Ext( x + 6 + vw + 6, y + 31, 0.20f, 0.20f, ncDim, va( "/ %i:%02i", rm, rs ), 0, 0, 0, &cgs.media.limboFont1 );
+			}
+		} else {
+			CG_Text_Paint_Ext( x, y + 13, 0.25f, 0.25f, tclr, s, 0, 0, 0, &cgs.media.limboFont1 );
+		}
 
 		if( cgs.gametype != GT_WOLF_LMS ) {
 			if(cgs.clientinfo[cg.snap->ps.clientNum].team == TEAM_AXIS || cgs.clientinfo[cg.snap->ps.clientNum].team == TEAM_ALLIES) {
@@ -254,6 +270,12 @@ int WM_DrawObjectives( int x, int y, int width, float fade ) {
 				seconds -= tens * 10;
 
 				s = va( "%s %2.0f:%i%i", CG_TranslateString( "REINFORCE TIME:" ), (float)mins, tens, seconds );
+				if ( ncl ) {
+					const char *rv = va( "%i:%i%i", mins, tens, seconds );
+					float rr = x + width - 10;
+					CG_Text_Paint_Ext( rr - CG_Text_Width_Ext( "REINFORCE", 0.15f, 0, &cgs.media.limboFont1 ), y + 8, 0.15f, 0.15f, ncDim, "REINFORCE", 0, 0, 0, &cgs.media.limboFont1 );
+					CG_Text_Paint_Ext( rr - CG_Text_Width_Ext( rv, 0.36f, 0, &cgs.media.limboFont1 ), y + 31, 0.36f, 0.36f, ncWhite, rv, 0, 0, 0, &cgs.media.limboFont1 );
+				} else
 				CG_Text_Paint_Ext( ( ( NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer ) ? x + width - 10 : 640 - 20 ) - CG_Text_Width_Ext( s, 0.25f, 0, &cgs.media.limboFont1 ), y + 13, 0.25f, 0.25f, tclr, s, 0, 0, 0, &cgs.media.limboFont1 );
 			}
 		}
@@ -281,19 +303,19 @@ int WM_DrawObjectives( int x, int y, int width, float fade ) {
 		} else if(NITMOD_UsesNitmodHud()) {
 			char cycle[64];
 			if(CG_NitmodScoreboardCycleText(NITMOD_GameState(), cgs.gametype, cycle, sizeof(cycle))) {
-				int w = CG_Text_Width_Ext(cycle, .25f, 0, &cgs.media.limboFont1);
-				CG_Text_Paint_Ext(x + ( width - 5 ) * 0.5f - w * 0.5f, y + 13, .25f, .25f, tclr, cycle, 0, 0, 0, &cgs.media.limboFont1);
+					int w = CG_Text_Width_Ext(cycle, .15f, 0, &cgs.media.limboFont1);
+					CG_Text_Paint_Ext(x + ( width - 5 ) * 0.5f - w * 0.5f, y + 8, .15f, .15f, ncDim, cycle, 0, 0, 0, &cgs.media.limboFont1);
 			} else if ( cg_legacyScoreboard.integer ) {
-                                int mw = CG_Text_Width_Ext( "MAP", .25f, 0, &cgs.media.limboFont1 );
-                                CG_Text_Paint_Ext( x + ( width - 5 ) * 0.5f - mw * 0.5f, y + 13, .25f, .25f, tclr, "MAP", 0, 0, 0, &cgs.media.limboFont1 );
+                                int mw = CG_Text_Width_Ext( "MAP", .15f, 0, &cgs.media.limboFont1 );
+                                CG_Text_Paint_Ext( x + ( width - 5 ) * 0.5f - mw * 0.5f, y + 8, .15f, .15f, ncDim, "MAP", 0, 0, 0, &cgs.media.limboFont1 );
                         }
 		}
 		
-		if ( ( NITMOD_UsesNitmodHud() && cg_legacyScoreboard.integer ) ) {
+		if ( ncl ) {
                 const char *mapName = cgs.arenaInfoLoaded ? cgs.arenaData.longname : cgs.rawmapname;
-                float mapW = CG_Text_Width_Ext( mapName, 0.20f, 0, &cgs.media.limboFont1 );
-                CG_Text_Paint_Ext( x + ( width - 5 ) * 0.5f - mapW * 0.5f, y + 25, 0.20f, 0.20f, tclr, mapName, 0, 0, 0, &cgs.media.limboFont1 );
-                y += 4;
+                float mapW = CG_Text_Width_Ext( mapName, 0.30f, 0, &cgs.media.limboFont1 );
+                CG_Text_Paint_Ext( x + ( width - 5 ) * 0.5f - mapW * 0.5f, y + 31, 0.30f, 0.30f, ncWhite, mapName, 0, 0, 0, &cgs.media.limboFont1 );
+                y += 8;
         }
 		
 		y += SMALLCHAR_HEIGHT * 2;
@@ -320,7 +342,7 @@ static void WM_DrawClientScore( int x, int y, score_t *score, float *color, floa
 		tempx = x;
 
 		hcolor[3] = fade * 0.3;
-		VectorSet( hcolor, .5f, .5f, .2f );			// DARK-RED
+		VectorSet( hcolor, .88f, .64f, .23f );
 
 		CG_FillRect( tempx, y + 1, INFO_PLAYER_WIDTH - INFO_BORDER, SMALLCHAR_HEIGHT - 1, hcolor );
 		tempx += INFO_PLAYER_WIDTH;
@@ -469,7 +491,7 @@ static void WM_DrawClientScore_Small( int x, int y, score_t *score, float *color
 		tempx = x;
 
 		hcolor[3] = fade * 0.3;
-		VectorSet( hcolor, .5f, .5f, .2f );			// DARK-RED
+		VectorSet( hcolor, .88f, .64f, .23f );
 
 		CG_FillRect( tempx, y + 1, INFO_PLAYER_WIDTH - INFO_BORDER, MINICHAR_HEIGHT - 1, hcolor );
 		tempx += INFO_PLAYER_WIDTH;
@@ -658,7 +680,7 @@ static void CG_NitmodLegacyRow( int x, int y, score_t *score, float fade, qboole
     int ty = y + ( compact ? -1 : 1 );
     int tx = x, maxchars = compact ? 18 : 15;
     int iconSize = rowHeight - 2;
-    vec4_t white = { 1.f, 1.f, 1.f, 1.f }, hl = { .5f, .5f, .2f, .5f };
+    vec4_t white = { 1.f, 1.f, 1.f, 1.f }, hl = { .88f, .64f, .23f, .5f };
     char kd[32];
 
     if ( y + rowHeight >= 470 ) {
@@ -667,7 +689,7 @@ static void CG_NitmodLegacyRow( int x, int y, score_t *score, float fade, qboole
     white[3] = fade;
 
     if ( score->client == cg.snap->ps.clientNum ) {
-        hl[3] = .5f * fade;
+        hl[3] = .28f * fade;
         CG_FillRect( x - 5, y + 1, 310, rowHeight - 1, hl );
     }
 
@@ -731,7 +753,9 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
 	qboolean compact;
 	qboolean nitmodMode = NITMOD_UsesNitmodHud(), legacy = nitmodMode && cg_legacyScoreboard.integer, original = nitmodMode && !legacy, lives = qtrue;
 	int rowHeight;
-	vec4_t tclr =	{ 0.6f,		0.6f,		0.6f,		1.0f };
+	vec4_t tclr =	{ 0.88f,	0.64f,		0.23f,		1.0f };
+	vec4_t ncLine = { .15f, .18f, .23f, 1.f };
+	vec4_t ncTeam;
 	if(nitmodMode) {
 		const char *info = CG_ConfigString(CS_SERVERINFO);
 		const char *value = Info_ValueForKey(info, "g_maxlives");
@@ -757,11 +781,21 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
                 width = 305;
         }
 
-	CG_FillRect( x-5, y-2, width+5, 21, clrUiBack );
-	CG_FillRect( x-5, y-2, width+5, 21, clrUiBar );	
-	
-	Vector4Set( hcolor, 0, 0, 0, fade );
-	CG_DrawRect_FixedBorder( x-5, y-2, width+5, 21, 1, colorBlack );
+	if ( team == TEAM_AXIS ) { Vector4Set( ncTeam, .753f, .314f, .29f, 1.f ); }
+	else if ( team == TEAM_ALLIES ) { Vector4Set( ncTeam, .31f, .525f, .753f, 1.f ); }
+	else { Vector4Set( ncTeam, .88f, .64f, .23f, 1.f ); }
+	if ( legacy && ( team == TEAM_AXIS || team == TEAM_ALLIES ) ) {
+		vec4_t bc;
+		if ( team == TEAM_AXIS ) { Vector4Set( bc, .54f, .21f, .20f, 1.f ); } else { Vector4Set( bc, .18f, .37f, .58f, 1.f ); }
+		CG_FillRect( x-5, y-2, width+5, 26, bc );
+		Vector4Set( hcolor, 0, 0, 0, fade );
+	} else {
+		CG_FillRect( x-5, y-2, width+5, 21, clrUiBack );
+		CG_FillRect( x-5, y-2, width+5, 21, clrUiBar );
+		Vector4Set( hcolor, 0, 0, 0, fade );
+		CG_DrawRect_FixedBorder( x-5, y-2, width+5, 21, 1, ncLine );
+		CG_FillRect( x-5, y-2, 4, 21, ncTeam );
+	}
 
 	// draw header
 	if ( legacy && cg_gameType.integer != GT_WOLF_LMS && ( team == TEAM_AXIS || team == TEAM_ALLIES ) ) {
@@ -789,9 +823,15 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
                         }
                         sd = sqrtf( sd / n );
                 }
-                s2 = va( "%s: %.0f\xB1%.0fms", CG_TranslateString( "AVG PING" ), mean, sd );
-                CG_Text_Paint_Ext( x + width - 5 - CG_Text_Width_Ext( s2, 0.19f, 0, &cgs.media.limboFont1 ), y + 13, 0.19f, 0.19f, tclr, s2, 0, 0, 0, &cgs.media.limboFont1 );
-                CG_Text_Paint_Ext( x, y + 13, 0.25f, 0.25f, tclr, va( "%s [%d] (%d %s)", CG_TranslateString( team == TEAM_AXIS ? "AXIS" : "ALLIES" ), cg.teamScores[team == TEAM_AXIS ? 0 : 1], cg.teamPlayers[team], cg.teamPlayers[team] < 2 ? CG_TranslateString( "PLAYER" ) : CG_TranslateString( "PLAYERS" ) ), 0, 0, 0, &cgs.media.limboFont1 );
+                {
+                    vec4_t wh = { .96f, .95f, .93f, 1.f }, sub = { .96f, .90f, .90f, .85f };
+                    const char *sc = va( "%d", cg.teamScores[team == TEAM_AXIS ? 0 : 1] );
+                    trap_R_SetColor( colorWhite );
+                    CG_DrawPic( x, y + 1, 80, 20, trap_R_RegisterShaderNoMip( team == TEAM_AXIS ? "ui/assets/nc_tab_axis.tga" : "ui/assets/nc_tab_allies.tga" ) );
+                    trap_R_SetColor( NULL );
+                    CG_Text_Paint_Ext( x + 88, y + 14, 0.16f, 0.16f, sub, va( "%d %s  -  AVG PING %.0f ms", cg.teamPlayers[team], cg.teamPlayers[team] < 2 ? "PLAYER" : "PLAYERS", mean ), 0, 0, 0, &cgs.media.limboFont1 );
+                    CG_Text_Paint_Ext( x + width - 8 - CG_Text_Width_Ext( sc, 0.30f, 0, &cgs.media.limboFont1 ), y + 17, 0.30f, 0.30f, wh, sc, 0, 0, 0, &cgs.media.limboFont1 );
+                }
         } else if( cg_gameType.integer == GT_WOLF_LMS ) {
 		char *s;
 		if ( team == TEAM_AXIS ) {
@@ -813,7 +853,7 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
 		}
 	}
 
-	y += SMALLCHAR_HEIGHT + 3;
+	y += SMALLCHAR_HEIGHT + 3 + ( legacy ? 5 : 0 );
 
 	// save off y val
 	tempy = y;
@@ -821,13 +861,13 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
 	// draw color bands
 	for ( i = 0; i <= maxrows; i++ ) {
 		if ( i % 2 == 0 )
-			VectorSet( hcolor, (80.f/255.f), (80.f/255.f), (80.f/255.f) );			// LIGHT BLUE
+			VectorSet( hcolor, .075f, .09f, .12f );
 		else
-			VectorSet( hcolor, (0.f/255.f), (0.f/255.f), (0.f/255.f) );			// DARK BLUE
-		hcolor[3] = fade * 0.3;
+			VectorSet( hcolor, .047f, .056f, .078f );
+		hcolor[3] = fade * 0.85f;
 
 		CG_FillRect( x-5, y, width+5, rowHeight+1, hcolor );
-		trap_R_SetColor( colorBlack );
+		trap_R_SetColor( ncLine );
 		CG_DrawTopBottom( x-5, y, width+5, rowHeight+1, 1 );
 		trap_R_SetColor( NULL );
 

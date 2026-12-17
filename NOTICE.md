@@ -22,7 +22,11 @@ Lua, SQLite and Omni-bot are used under their own licenses. Their original notic
 
 ## ET Legacy
 
-The scoreboard (TAB screen) is inspired by the ET Legacy mod.
+The scoreboard (TAB screen) is inspired by the ET Legacy mod, and the layout of the system options pages follows the ET Legacy system options.
+
+## Fonts
+
+The fonts in `pak/fonts` and the menu labels in `pak/ui/assets` were generated from Liberation Sans, Liberation Mono, Anton and Inter, which are licensed under the SIL Open Font License 1.1. See [licenses/FONTS.txt](licenses/FONTS.txt).
 
 ## Original N!tmod
 

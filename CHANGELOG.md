@@ -5,6 +5,21 @@
 
 
 ====================================================
+[ nitmod_custom.1.0.4 - Dec. 17th 2026 ]
+====================================================
++ New interface design (anthracite and brass): main menu, in-game menu, OPTIONS menu, N!tmod custom options, Server Info, loading screen, connecting and download screen, Limbo, scoreboard (TAB) and end-of-map windows (map vote, chat and buttons)
++ Server Info page redesigned, with a scrollable list of all the server settings
++ Connecting screen: while a map downloads, file name, speed, downloaded size and remaining time are shown; tips are shown when the server has no message
++ Limbo: larger player face, nickname and XP in framed boxes, the 7 medals are shown as icons with their name on mouse over, weapon statistics (shots, hits, accuracy) in framed rows, OK and CANCEL buttons at the bottom
++ New options pages "N!tmod system" and "N!tmod system extended": display, quality presets, screenshots, audio, network, downloads, IRC client, console, demo, EDV and multiview settings, modeled on the ET Legacy system options
++ New in-game bitmap fonts (Liberation Sans Bold and Liberation Mono Bold) with accented characters (Latin-1)
++ New logo (menus, loading screens, console background)
++ Menu editor (tools/menu-editor/nitmod_menu_editor.html): server owners can add their own tabs to the main menu and to the in-game menu and generate a separate pk3 (see docs/menu-editor.md)
+* The minimize command now minimizes the game window on Windows (it only printed an error message)
+~ Version number changed from 1.0.3 to 1.0.4
+
+
+====================================================
 [ nitmod_custom.1.0.3 - Dec. 5th 2026 ]
 ====================================================
 * Fixed chat messages containing '=', '%' or accented characters being sent twice or displayed as codes

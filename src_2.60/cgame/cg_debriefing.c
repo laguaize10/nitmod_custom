@@ -1993,19 +1993,20 @@ static void CG_Debriefing_MouseEventContent(int x, int y) {
 
 void CG_Debriefing_Scrollbar_Draw( panel_button_t* button ) {
 	rectDef_t r;
-	vec4_t clr1 = { 41/255.f,	51/255.f,	43/255.f,	204/255.f };
-	vec4_t clr2 = { 0.f,		0.f,		0.f,		153/255.f };
+	vec4_t clr1 = { 0.878f,	0.639f,	0.227f,	0.55f };
+	vec4_t clr2 = { 0.04f,	0.047f,	0.065f,	0.9f };
+	vec4_t clrB = { 0.14f,	0.17f,	0.22f,	1.f };
 
 
 	CG_Debriefing_ScrollCheckOffset( button );
 
 	CG_FillRect(				button->rect.x,	button->rect.y,	button->rect.w,	button->rect.h,	clr2);
-	CG_DrawRect_FixedBorder(	button->rect.x,	button->rect.y,	button->rect.w,	button->rect.h,	1, colorMdGrey);
+	CG_DrawRect_FixedBorder(	button->rect.x,	button->rect.y,	button->rect.w,	button->rect.h,	1, clrB);
 
 	CG_Debriefing_ScrollGetBarRect( button, &r );
 
 	CG_FillRect(				r.x, r.y, r.w, r.h, clr1);
-	CG_DrawRect_FixedBorder(	r.x, r.y, r.w, r.h, 1, colorMdGrey);
+	CG_DrawRect_FixedBorder(	r.x, r.y, r.w, r.h, 1, clrB);
 }
 
 qboolean CG_Debriefing_Scrollbar_KeyDown( panel_button_t* button, int key ) {
@@ -2531,17 +2532,18 @@ void CG_TeamDebriefingMapWinner_Draw( panel_button_t* button ) {
 }
 
 void CG_PanelButtonsRender_Button_Ext( rectDef_t* r, const char* text ) {
-	vec4_t clrBdr =	{ 0.1f,		0.1f,	0.1f,	0.5f	};
-	vec4_t clrBck =	{ 0.3f,		0.3f,	0.3f,	0.4f	};
-	vec4_t clrTxt =	{ 0.6f,		0.6f,	0.6f,	1.0f	};
+	vec4_t clrBdr =	{ 0.14f,	0.17f,	0.22f,	1.0f	};
+	vec4_t clrBdr_hi = { 0.878f,	0.639f,	0.227f,	1.0f	};
+	vec4_t clrBck =	{ 0.09f,	0.11f,	0.15f,	0.95f	};
+	vec4_t clrTxt =	{ 0.70f,	0.73f,	0.79f,	1.0f	};
 
-	vec4_t clrBck_hi = { 0.5f,	0.5f,	0.5f,	0.4f	};
-	vec4_t clrTxt_hi = { 0.9f,	0.9f,	0.9f,	1.f		};
+	vec4_t clrBck_hi = { 0.16f,	0.19f,	0.25f,	0.98f	};
+	vec4_t clrTxt_hi = { 0.96f,	0.95f,	0.93f,	1.f		};
 
 	qboolean hilight = BG_CursorInRect( r );
 
 	CG_FillRect( r->x, r->y, r->w, r->h, hilight ? clrBck_hi : clrBck );
-	CG_DrawRect_FixedBorder( r->x, r->y, r->w, r->h, 1, clrBdr );
+	CG_DrawRect_FixedBorder( r->x, r->y, r->w, r->h, 1, hilight ? clrBdr_hi : clrBdr );
 
 	if( text ) {
 		float w = CG_Text_Width_Ext( text, 0.2f, 0, &cgs.media.limboFont2 );
@@ -2554,15 +2556,17 @@ void CG_PanelButtonsRender_Button( panel_button_t* button ) {
 }
 
 void CG_PanelButtonsRender_Window_Ext( rectDef_t* r, const char* text, int align, int innerheight, float fontscale, int yofs ) {
-	vec4_t clrBdr =			{ 0.5f,		0.5f,	0.5f,	0.5f	};
-	vec4_t clrTitleBck =	{ 0.16f,	0.2f,	0.17f,	0.8f	};
-	vec4_t clrBck =			{ 0.0f,		0.0f,	0.0f,	0.8f	};
-	vec4_t clrTxtBck =		{ 0.6f,		0.6f,	0.6f,	1.0f	};
+	vec4_t clrBdr =			{ 0.14f,	0.17f,	0.22f,	1.0f	};
+	vec4_t clrTitleBck =	{ 0.04f,	0.047f,	0.065f,	1.0f	};
+	vec4_t clrBck =			{ 0.055f,	0.066f,	0.09f,	0.95f	};
+	vec4_t clrTxtBck =		{ 0.96f,	0.95f,	0.93f,	1.0f	};
+	vec4_t clrBrass =		{ 0.878f,	0.639f,	0.227f,	1.0f	};
 
 	CG_FillRect( r->x, r->y, r->w, r->h, clrBck );
 	CG_DrawRect_FixedBorder( r->x, r->y, r->w, r->h, 1, clrBdr );
 
-	CG_FillRect( r->x + 2, r->y + 2, r->w - 4, innerheight, clrTitleBck );
+	CG_FillRect( r->x + 1, r->y + 1, r->w - 2, innerheight + 2, clrTitleBck );
+	CG_FillRect( r->x + 1, r->y + 1, 3, innerheight + 2, clrBrass );
 
 	if( text ) {
 		float x;

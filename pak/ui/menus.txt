@@ -24,6 +24,8 @@ loadMenu { "ui/bug_report.menu" }
 loadMenu { "ui/options_nit.menu" }
 loadMenu { "ui/options_nit_controls.menu" }
 loadMenu { "ui/options_nit_display.menu" }
+loadMenu { "ui/options_nit_graphics.menu" }
+loadMenu { "ui/options_nit_system2.menu" }
 loadMenu { "ui/options_nit_hud.menu" }
 loadMenu { "ui/options_nit_sound.menu" }
 loadMenu { "ui/options_nit_tweak.menu" }

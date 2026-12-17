@@ -122,8 +122,12 @@ void nitmod_PrintConfigStringStats( void ) {
 	CG_Printf( "^9|------------------------------\n^2%i ^7chars in Gamestate\n^9|------------------------------\n", characters );
 }
 
+int CG_NitmodMinimizeWindow( void );
+
 void nitrox_MinimizeET_f( void ) {
-	CG_Printf( "Sorry, minimize command is not yet supported by your OS.\n" );
+	if ( !CG_NitmodMinimizeWindow() ) {
+		CG_Printf( "Sorry, minimize command is not yet supported by your OS.\n" );
+	}
 }
 
 void nitrox_MD5ToString( const byte digest[16], char output[33] ) {

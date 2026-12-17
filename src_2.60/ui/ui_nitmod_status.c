@@ -55,7 +55,63 @@ void UI_ParseServerStatus(serverStatusInfo_t *info, const char *address) {
     }
 }
 
+
+static const char *UI_SIValue(serverStatusInfo_t *info, const char *a, const char *b) {
+    int row;
+    for(row = 0; row < info->numLines; ++row) {
+        if(info->lines[row][1][0]) continue;
+        if(!info->lines[row][0][0]) break;
+        if(!Q_stricmp(info->lines[row][0], a) || (b && !Q_stricmp(info->lines[row][0], b)))
+            return info->lines[row][3];
+    }
+    return "";
+}
+
+/* Feeds the redesigned Server Info menu (plain text items bound to cvars). */
+static void UI_SetServerInfoCvars(serverStatusInfo_t *info) {
+    const char *v, *humans, *bots;
+    char buf[128];
+    int gt, row, n = 0, seen = 0;
+    trap_Cvar_Set("ui_si_name", *UI_SIValue(info, "Name", "sv_hostname") ? UI_SIValue(info, "Name", "sv_hostname") : "Unknown server");
+    Com_sprintf(buf, sizeof(buf), "%s  -  %s", info->address, *UI_SIValue(info, "Map", "mapname") ? UI_SIValue(info, "Map", "mapname") : "-");
+    trap_Cvar_Set("ui_si_sub", buf);
+    trap_Cvar_Set("ui_si_ccx", atoi(UI_SIValue(info, "sv_CCxAC", NULL)) == 1 ? "CCxAC ON" : "");
+    v = UI_SIValue(info, "Game type", "g_gametype");
+    gt = atoi(v);
+    switch(gt) {
+        case 2: v = "Objective"; break;
+        case 3: v = "Stopwatch"; break;
+        case 4: v = "Campaign"; break;
+        case 5: v = "Last Man Standing"; break;
+        case 6: v = "Map Vote"; break;
+        case 7: v = "Team Deathmatch"; break;
+        case 8: v = "Deathmatch"; break;
+        default: if(!*v) v = "-"; break;
+    }
+    trap_Cvar_Set("ui_si_type", v);
+    trap_Cvar_Set("ui_si_map", *UI_SIValue(info, "Map", "mapname") ? UI_SIValue(info, "Map", "mapname") : "-");
+    v = UI_SIValue(info, "timelimit", NULL);
+    if(*v) { Com_sprintf(buf, sizeof(buf), "%s min", v); v = buf; } else v = "-";
+    trap_Cvar_Set("ui_si_time", v);
+    for(row = 0; row < info->numLines; ++row) {
+        if(seen) { if(info->lines[row][0][0]) ++n; }
+        else if(!Q_stricmp(info->lines[row][0], "num") && !Q_stricmp(info->lines[row][1], "score")) seen = 1;
+    }
+    humans = UI_SIValue(info, "humans", NULL);
+    bots = UI_SIValue(info, "omnibot_playing", NULL);
+    if(*humans) Com_sprintf(buf, sizeof(buf), "%s human(s), %d bot(s)", humans, atoi(bots));
+    else Com_sprintf(buf, sizeof(buf), "%d", n);
+    trap_Cvar_Set("ui_si_players", buf);
+    v = UI_SIValue(info, "mod_version", NULL); trap_Cvar_Set("ui_si_ver", *v ? v : "-");
+    v = UI_SIValue(info, "mod_build", NULL); trap_Cvar_Set("ui_si_build", *v ? v : "-");
+    v = UI_SIValue(info, "protocol", NULL); trap_Cvar_Set("ui_si_proto", *v ? v : "-");
+    v = UI_SIValue(info, "Admin", "sv_admin"); trap_Cvar_Set("ui_si_admin", *v ? v : "-");
+    v = UI_SIValue(info, "Mail", "mail"); trap_Cvar_Set("ui_si_mail", *v ? v : "-");
+    v = UI_SIValue(info, "Location", "location"); trap_Cvar_Set("ui_si_loc", *v ? v : "-");
+}
+
 static void UI_StatusLinks(serverStatusInfo_t *info) {
+    UI_SetServerInfoCvars(info);
     static const char *keys[] = {"url", "mod_url"};
     static const char *cvars[] = {"ui_URL", "ui_modURL"};
     static const char *buttons[] = {"serverURL", "modURL"};

@@ -6,7 +6,7 @@ Nitmod Custom is an unofficial community reconstruction and continuation of Nitm
 
 | Contributor | Contribution |
 | --- | --- |
-| **La-Co@sT** | Maintainer of nitmod_custom 1.0.3 (based on N!tmod 2.3.5): added administrator commands, modernized and customized the on-screen visuals, replaced NxAC with CCxAC. |
+| **La-Co@sT** | Maintainer of nitmod_custom 1.0.4 (based on N!tmod 2.3.5): added administrator commands, modernized and customized the on-screen visuals, replaced NxAC with CCxAC. |
 | **ETc\|#.Jay.#** | Author of JxAC, the anti-cheat code CCxAC is built from. |
 
 Support and future updates: clan-coast.fr/nitmod_custom.php
@@ -34,7 +34,11 @@ Enemy Territory technology and SDK code belong to id Software, Splash Damage and
 
 ## ET Legacy
 
-The scoreboard (TAB screen) is inspired by the ET Legacy mod (https://www.etlegacy.com).
+The scoreboard (TAB screen) is inspired by the ET Legacy mod, and the layout of the system options pages follows the ET Legacy system options (https://www.etlegacy.com).
+
+## Fonts
+
+Liberation Sans Bold and Liberation Mono Bold (in-game fonts), Anton and Inter (menu labels) are used under the SIL Open Font License 1.1. Copyright lines and the license text are in [licenses/FONTS.txt](../licenses/FONTS.txt).
 
 ## Third-party components
 

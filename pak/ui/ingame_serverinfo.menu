@@ -1,0 +1,518 @@
+#include "ui/menudef.h"
+
+#define WINDOW_X		0
+#define WINDOW_Y		0
+#define WINDOW_WIDTH	640
+#define WINDOW_HEIGHT	480
+#define GROUP_NAME		"grpIngameServerInfo"
+
+#include "ui/menumacros.h"
+
+menuDef {
+	name		"ingame_serverinfo"
+	visible		0
+	fullscreen	0
+	rect		WINDOW_X WINDOW_Y WINDOW_WIDTH WINDOW_HEIGHT
+	style		WINDOW_STYLE_FILLED
+	popup
+
+	fadeClamp	0.5
+	fadeAmount  0.075
+
+	onOpen {
+		setitemcolor background backcolor 0 0 0 0 ;
+		fadein background ;
+		setcvar ui_serverBrowser 0 ;
+		uiScript InGameServerStatus
+	}
+
+	onESC {
+		close ingame_serverinfo ;
+		open ingame_main
+	}
+
+	itemDef {
+		name		"background"
+		rect		0 0 640 480
+		style		WINDOW_STYLE_FILLED
+		background	"ui/assets/fadebox.tga"
+		backcolor	0 0 0 0
+		visible		1
+		decoration
+	}
+
+	itemDef {
+		name "sipanel"
+		group GROUP_NAME
+		rect 96 8 448 436
+		style WINDOW_STYLE_FILLED
+		backcolor .043 .055 .078 .98
+		bordercolor NC_LINE
+				bordersize 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sihl"
+		group GROUP_NAME
+		rect 96 35 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor NC_LINE
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sibar"
+		group GROUP_NAME
+		rect 104 16 2 11
+		style WINDOW_STYLE_FILLED
+		backcolor NC_BRASS
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sititle"
+		group GROUP_NAME
+		rect 109 13 136 17
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_title"
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sionline"
+		group GROUP_NAME
+		rect 401 13 136 17
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_online"
+		forecolor .31 .72 .55 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "siname"
+		group GROUP_NAME
+		rect 112 44 300 26
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_name"
+		textfont UI_FONT_ARIBLK_27
+		textscale 0.34
+		textaligny 20
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "siaddr"
+		group GROUP_NAME
+		rect 112 74 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_sub"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sitagbox"
+		group GROUP_NAME
+		rect 496 74 37 13
+		style WINDOW_STYLE_FILLED
+		backcolor 0 0 0 0
+		bordercolor .31 .72 .55 1
+				bordersize 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sitag"
+		group GROUP_NAME
+		rect 501 74 300 13
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_ccx"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.13
+		textaligny 10
+		forecolor .31 .72 .55 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sihl2"
+		group GROUP_NAME
+		rect 96 93 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor NC_LINE
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sisecg"
+		group GROUP_NAME
+		rect 109 100 96 12
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_general"
+		forecolor NC_BRASS
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirltype"
+		group GROUP_NAME
+		rect 109 118 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_type"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvtype"
+		group GROUP_NAME
+		rect 228 117 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_type"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirstype"
+		group GROUP_NAME
+		rect 96 135 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirlmap"
+		group GROUP_NAME
+		rect 109 135 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_map"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvmap"
+		group GROUP_NAME
+		rect 228 134 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_map"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirsmap"
+		group GROUP_NAME
+		rect 96 152 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirltime"
+		group GROUP_NAME
+		rect 109 152 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_time"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvtime"
+		group GROUP_NAME
+		rect 228 151 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_time"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirstime"
+		group GROUP_NAME
+		rect 96 169 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirlplayers"
+		group GROUP_NAME
+		rect 109 169 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_players"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvplayers"
+		group GROUP_NAME
+		rect 228 168 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_players"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirsplayers"
+		group GROUP_NAME
+		rect 96 186 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sisecm"
+		group GROUP_NAME
+		rect 109 190 96 12
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_mod"
+		forecolor NC_BRASS
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirlver"
+		group GROUP_NAME
+		rect 109 207 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_ver"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvver"
+		group GROUP_NAME
+		rect 228 206 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_ver"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirsver"
+		group GROUP_NAME
+		rect 96 224 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirlbuild"
+		group GROUP_NAME
+		rect 109 224 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_build"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvbuild"
+		group GROUP_NAME
+		rect 228 223 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_build"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirsbuild"
+		group GROUP_NAME
+		rect 96 241 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirlproto"
+		group GROUP_NAME
+		rect 109 241 112 14
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_r_proto"
+		forecolor NC_TEXT
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirvproto"
+		group GROUP_NAME
+		rect 228 240 300 16
+		type ITEM_TYPE_TEXT
+		cvar "ui_si_proto"
+		textfont UI_FONT_ARIBLK_16
+		textscale 0.19
+		textaligny 12
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sirsproto"
+		group GROUP_NAME
+		rect 96 258 448 1
+		style WINDOW_STYLE_FILLED
+		backcolor .08 .1 .135 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sisecc"
+		group GROUP_NAME
+		rect 109 262 96 12
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_all"
+		forecolor NC_BRASS
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "serverInfo"
+		group GROUP_NAME
+		rect 108 278 424 122
+		type ITEM_TYPE_LISTBOX
+		textfont UI_FONT_ARIBLK_16
+		textscale .19
+		textaligny -2
+		forecolor NC_TEXT
+		feeder FEEDER_SERVERSTATUS
+		elementtype LISTBOX_TEXT
+		elementwidth 424
+		elementheight 14
+		columns 4 0 40 20  40 40 10  90 40 10  135 40 20
+		visible 1
+	}
+	itemDef {
+		name "sibgback"
+		group GROUP_NAME
+		rect 107 408 45 26
+		style WINDOW_STYLE_FILLED
+		backcolor .043 .055 .078 1
+		bordercolor .2 .24 .3 1
+				bordersize 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sibtback"
+		group GROUP_NAME
+		rect 57.5 412 144 18
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_back"
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sihitback"
+		group GROUP_NAME
+		rect 107 408 45 26
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		visible 1
+		mouseEnter { setitemcolor "sibgback" backcolor NC_BTN_HI }
+		mouseExit { setitemcolor "sibgback" backcolor .043 .055 .078 1 }
+		action { play "sound/menu/select.wav" ; close ingame_serverinfo ; open ingame_main }
+	}
+	itemDef {
+		name "sibgref"
+		group GROUP_NAME
+		rect 158 408 56 26
+		style WINDOW_STYLE_FILLED
+		backcolor .043 .055 .078 1
+		bordercolor .2 .24 .3 1
+				bordersize 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sibtref"
+		group GROUP_NAME
+		rect 114.0 412 144 18
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_refresh"
+		forecolor NC_TEXT_HI
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sihitref"
+		group GROUP_NAME
+		rect 158 408 56 26
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		visible 1
+		mouseEnter { setitemcolor "sibgref" backcolor NC_BTN_HI }
+		mouseExit { setitemcolor "sibgref" backcolor .043 .055 .078 1 }
+		action { play "sound/menu/select.wav" ; uiScript ServerStatus }
+	}
+	itemDef {
+		name "sibgfav"
+		group GROUP_NAME
+		rect 443 408 90 26
+		style WINDOW_STYLE_FILLED
+		backcolor .88 .64 .23 1
+		bordercolor .88 .64 .23 1
+				bordersize 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sibtfav"
+		group GROUP_NAME
+		rect 416.0 412 144 18
+		style WINDOW_STYLE_SHADER
+		background "ui/assets/nc_si_fav"
+		forecolor .07 .06 .04 1
+		visible 1
+		decoration
+	}
+	itemDef {
+		name "sihitfav"
+		group GROUP_NAME
+		rect 443 408 90 26
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		visible 1
+		mouseEnter { setitemcolor "sibgfav" backcolor NC_BTN_HI }
+		mouseExit { setitemcolor "sibgfav" backcolor .88 .64 .23 1 }
+		action { play "sound/menu/select.wav" ; uiScript createFavoriteIngame }
+	}
+}

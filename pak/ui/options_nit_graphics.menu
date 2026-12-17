@@ -1,0 +1,96 @@
+#include "ui/menudef.h"
+
+#define WINDOW_X		4
+#define WINDOW_Y		16
+#define WINDOW_WIDTH		632
+#define WINDOW_HEIGHT		448
+#define GROUP_NAME		"grpOptionsNitGraphics"
+
+#include "ui/menumacros.h"
+
+menuDef {
+	name		"options_nit_graphics"
+	visible		0
+	fullscreen	0
+	rect		WINDOW_X WINDOW_Y WINDOW_WIDTH WINDOW_HEIGHT
+	style		WINDOW_STYLE_FILLED
+
+	onESC {
+		close options_nit_graphics ;
+		open options_nit
+	}
+
+	WINDOW( "^7N^1!^7tmod system", 94 )
+
+	SUBWINDOW( 6, 26, 310, 154, "^7Display" )
+	MULTI( 136, 44, 178, 10, "^7Display Mode:", .2, 8, "r_fullscreen", cvarFloatList { "Windowed" 0 "Fullscreen" 1 }, "^0Windowed or fullscreen (press APPLY)" )
+	MULTI( 136, 56, 178, 10, "^7Resolution:", .2, 8, "r_mode", cvarFloatList { "Custom" -1 "800x600" 4 "1024x768" 6 "1280x1024" 8 "1600x1200" 9 }, "^0Pick Custom to use the width and height below (press APPLY)" )
+	NUMERICFIELD( 136, 68, 178, 10, "^7Custom Width:", .2, 8, "r_customwidth", 5, "^0Width used when Resolution is Custom" )
+	NUMERICFIELD( 136, 80, 178, 10, "^7Custom Height:", .2, 8, "r_customheight", 5, "^0Height used when Resolution is Custom" )
+	YESNO( 14, 92, 300, 10, "^7Center Window:", .2, 8, "r_centerWindow", "^0Center the window in windowed mode" )
+	CVARFLOATLABEL( 136, 104, 178, 10, "r_gamma", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 48, 104, 220, 10, "^7Display Gamma:", .2, 8, "r_gamma" 1.3 1 3, "^0Screen brightness" )
+	YESNO( 14, 116, 300, 10, "^7Ignore Hardware Gamma:", .2, 8, "r_ignorehwgamma", "^0Use software gamma instead of hardware gamma" )
+	MULTI( 136, 128, 178, 10, "^7Intensity:", .2, 8, "r_intensity", cvarFloatList { "1.0" 1.0 "1.1" 1.1 "1.2" 1.2 "1.3" 1.3 "1.4" 1.4 "1.5" 1.5 }, "^0Color intensity of textures" )
+	MULTI( 136, 140, 178, 10, "^7Map Overbright Bits:", .2, 8, "r_mapoverbrightbits", cvarFloatList { "Very Dark" 0 "Dark" 1 "Normal" 2 "Bright" 3 }, "^0Texture brightness of the world" )
+	YESNO( 14, 152, 300, 10, "^7Overbright Bits:", .2, 8, "r_overBrightBits", "^0Overall screen brightness (needs hardware gamma)" )
+	MULTI( 136, 164, 178, 10, "^7Max FPS:", .2, 8, "com_maxfps", cvarFloatList { "Low (43)" 43 "Medium (76)" 76 "High (125)" 125 "Max (250)" 250 }, "^0Frame rate limit" )
+
+	SUBWINDOW( 6, 186, 310, 214, "^7Quality" )
+	YESNO( 14, 204, 300, 10, "^7Draw Sky Box Ents:", .2, 8, "cg_skybox", "^0Draw the skybox portal scene" )
+	YESNO( 14, 216, 300, 10, "^7Low Quality Sky:", .2, 8, "r_fastsky", "^0Simple sky instead of the detailed one" )
+	YESNO( 14, 228, 300, 10, "^7Dynamic Shadows:", .2, 8, "cg_shadows", "^0Shadows for dynamic game objects" )
+	MULTI( 136, 240, 178, 10, "^7Texture Detail:", .2, 8, "r_picmip", cvarFloatList { "Low" 3 "Medium" 2 "High" 1 "Very High" 0 }, "^0Texture resolution (press APPLY)" )
+	MULTI( 136, 252, 178, 10, "^7Dynamic Lights:", .2, 8, "r_dynamiclight", cvarFloatList { "Disabled" 0 "Single-pass" 1 "Multi-pass" 2 }, "^0Dynamic lighting effects" )
+	MULTI( 136, 264, 178, 10, "^7Geometric Detail:", .2, 8, "r_lodscale", cvarFloatList { "Lowest" 0 "Medium" 5 "High" 20 }, "^0Detail of far models" )
+	MULTI( 136, 276, 178, 10, "^7Texture Bits:", .2, 8, "r_texturebits", cvarFloatList { "Default" 0 "16-bit" 16 "32-bit" 32 }, "^0Bits for textures (press APPLY)" )
+	MULTI( 136, 288, 178, 10, "^7Texture Filtering:", .2, 8, "r_texturemode", cvarStrList { "Bilinear"; "GL_LINEAR_MIPMAP_NEAREST"; "Trilinear"; "GL_LINEAR_MIPMAP_LINEAR" }, "^0Texture smoothing (press APPLY)" )
+	YESNO( 14, 300, 300, 10, "^7Anisotropic Filtering:", .2, 8, "r_ext_texture_filter_anisotropic", "^0Sharper textures at a distance (press APPLY)" )
+	MULTI( 136, 312, 178, 10, "^7AF Level:", .2, 8, "r_textureAnisotropy", cvarFloatList { "2x" 2 "4x" 4 "8x" 8 "16x" 16 }, "^0Anisotropic level (press APPLY)" )
+	MULTI( 136, 324, 178, 10, "^7Anti-Aliasing:", .2, 8, "r_ext_multisample", cvarFloatList { "Off" 0 "x2" 2 "x4" 4 "x8" 8 "x16" 16 }, "^0Smooth edges, uses your graphics card (press APPLY)" )
+	MULTI( 136, 336, 178, 10, "^7Color Depth:", .2, 8, "r_colorbits", cvarFloatList { "Default" 0 "16-bit" 16 "32-bit" 32 }, "^0Color depth (press APPLY)" )
+	YESNO( 14, 348, 300, 10, "^7Detail Textures:", .2, 8, "r_detailtextures", "^0Extra texture detail (press APPLY)" )
+	MULTI( 136, 360, 178, 10, "^7Depth Buffer:", .2, 8, "r_depthbits", cvarFloatList { "Default" 0 "16-bit" 16 "24-bit" 24 }, "^0Depth bits (press APPLY)" )
+	YESNO( 14, 372, 300, 10, "^7Compress Textures:", .2, 8, "r_ext_compressed_textures", "^0Texture compression (press APPLY)" )
+	YESNO( 14, 384, 300, 10, "^7Sync Every Frame:", .2, 8, "r_finish", "^0Wait for the card to finish each frame" )
+
+	SUBWINDOW( 322, 26, 310, 42, "^7Quality Preset (press APPLY)" )
+	BUTTON( 326.0, 44, 72.5, 16, "^7VERY LOW", .22, 12, r_picmip 3 ; r_texturemode GL_LINEAR_MIPMAP_NEAREST ; r_ext_texture_filter_anisotropic 0 ; r_ext_multisample 0 ; r_dynamiclight 0 ; r_detailtextures 0 ; r_fastsky 1 ; cg_shadows 0 ; r_lodscale 0 ; r_ext_compressed_textures 1 ; cg_skybox 0 )
+	BUTTON( 402.5, 44, 72.5, 16, "^7LOW", .22, 12, r_picmip 2 ; r_texturemode GL_LINEAR_MIPMAP_NEAREST ; r_ext_texture_filter_anisotropic 0 ; r_ext_multisample 0 ; r_dynamiclight 1 ; r_detailtextures 0 ; r_fastsky 0 ; cg_shadows 0 ; r_lodscale 5 ; r_ext_compressed_textures 1 ; cg_skybox 1 )
+	BUTTON( 479.0, 44, 72.5, 16, "^7NORMAL", .22, 12, r_picmip 1 ; r_texturemode GL_LINEAR_MIPMAP_LINEAR ; r_ext_texture_filter_anisotropic 1 ; r_textureAnisotropy 4 ; r_ext_multisample 2 ; r_dynamiclight 1 ; r_detailtextures 1 ; r_fastsky 0 ; cg_shadows 1 ; r_lodscale 5 ; r_ext_compressed_textures 0 ; cg_skybox 1 )
+	BUTTON( 555.5, 44, 72.5, 16, "^7HIGH", .22, 12, r_picmip 0 ; r_texturemode GL_LINEAR_MIPMAP_LINEAR ; r_ext_texture_filter_anisotropic 1 ; r_textureAnisotropy 16 ; r_ext_multisample 4 ; r_dynamiclight 2 ; r_detailtextures 1 ; r_fastsky 0 ; cg_shadows 1 ; r_lodscale 20 ; r_ext_compressed_textures 0 ; cg_skybox 1 )
+
+
+	SUBWINDOW( 322, 74, 310, 58, "^7Screenshots" )
+	MULTI( 452, 92, 178, 10, "^7Format:", .2, 8, "r_screenshotFormat", cvarFloatList { "TGA" 0 "JPEG" 1 "PNG" 2 }, "^0Screenshot format (TGA/PNG lossless, JPEG lossy)" )
+	CVARFLOATLABEL( 450, 104, 178, 10, "r_screenshotJpegQuality", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 104, 220, 10, "^7JPEG Quality:", .2, 8, "r_screenshotJpegQuality" 90 50 100, "^0JPEG quality" )
+	YESNO( 330, 116, 300, 10, "^7Auto Folders:", .2, 8, "cg_autoFolders", "^0Place auto demos and images in folders by year and month" )
+
+	SUBWINDOW( 322, 138, 310, 118, "^7Audio" )
+	CVARFLOATLABEL( 450, 156, 178, 10, "s_volume", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 156, 220, 10, "^7Effects Volume:", .2, 8, "s_volume" .7 0 1, "^0Effects volume" )
+	CVARFLOATLABEL( 450, 168, 178, 10, "s_musicvolume", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 168, 220, 10, "^7Music Volume:", .2, 8, "s_musicvolume" .25 0 1, "^0Music volume" )
+	MULTI( 452, 180, 178, 10, "^7Sound Quality:", .2, 8, "s_khz", cvarFloatList { "11 khz" 11 "22 khz" 22 "44 khz" 44 "48 khz" 48 }, "^0Sound quality, low to ultra high (restart sound)" )
+	YESNO( 330, 192, 300, 10, "^7Doppler FX:", .2, 8, "s_doppler", "^0Doppler effect" )
+	YESNO( 330, 204, 300, 10, "^7Mute When Minimized:", .2, 8, "s_muteWhenMinimized", "^0Mute audio when the window is minimized" )
+	YESNO( 330, 216, 300, 10, "^7Mute When Unfocused:", .2, 8, "s_muteWhenUnfocused", "^0Mute audio when the window is unfocused" )
+	MULTI( 452, 228, 178, 10, "^7Sound System:", .2, 8, "s_initsound", cvarFloatList { "SDL2" 1 "OpenAL" 2 }, "^0Sound backend (restart the game to apply)" )
+	MULTI( 452, 240, 178, 10, "^7SDL Sample Count:", .2, 8, "s_sdlLevelSamps", cvarFloatList { "Default" 0 "Low" 1 "Very Low" 2 }, "^0Lower values reduce latency but might break audio" )
+
+	SUBWINDOW( 322, 262, 310, 58, "^7Network" )
+	MULTI( 452, 280, 178, 10, "^7Max Packets:", .2, 8, "cl_maxpackets", cvarFloatList { "Min (15)" 15 "Low (30)" 30 "Medium (60)" 60 "High (100)" 100 "Max (125)" 125 }, "^0Cap for upstream packets" )
+	MULTI( 452, 292, 178, 10, "^7Packet Duplication:", .2, 8, "cl_packetdup", cvarFloatList { "No" 0 "x1" 1 "x2" 2 }, "^0Duplicates of every packet, fewer lost packets" )
+	CVARFLOATLABEL( 450, 304, 178, 10, "cl_timenudge", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 304, 220, 10, "^7Time Nudge:", .2, 8, "cl_timenudge" 0 -50 50, "^0Add or remove latency for smoothness" )
+
+	SUBWINDOW( 322, 326, 310, 46, "^7Downloads" )
+	MULTI( 452, 344, 178, 10, "^7Get Missing Files:", .2, 8, "cl_allowDownload", cvarFloatList { "Disabled" 0 "Enabled" 1 "No sound" 2 }, "^0Download missing files (2 = enabled, no sound)" )
+	YESNO( 330, 356, 300, 10, "^7Use HTTP/FTP Downloads:", .2, 8, "cl_wwwDownload", "^0HTTP/FTP downloads" )
+
+
+	BUTTON( 6, 420, 140, 18, "^7BACK", .3, 14, close options_nit_graphics ; open options_nit )
+	BUTTON( 154, 420, 140, 18, "^7EXTENDED", .3, 14, close options_nit_graphics ; open options_nit_system2 )
+	BUTTON( 484, 420, 142, 18, "^7APPLY", .3, 14, exec "vid_restart" )
+}

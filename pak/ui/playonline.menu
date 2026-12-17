@@ -28,27 +28,27 @@ menuDef {
 
 		// sort by servername ?
 		conditionalScript serversort_0 2
-			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .1 .1 .1 .3 ; setitemcolor grpTabs forecolor .6 .6 .6 1 ; setitemcolor serverColumn backcolor .35 .35 .35 .2 ; setitemcolor serverColumnTab backcolor .35 .35 .35 .2 ; setitemcolor serverColumnTab forecolor .9 .9 .9 1" )
+			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .06 .07 .10 .3 ; setitemcolor grpTabs forecolor .70 .73 .79 1 ; setitemcolor serverColumn backcolor .06 .07 .10 .2 ; setitemcolor serverColumnTab backcolor .06 .07 .10 .2 ; setitemcolor serverColumnTab forecolor .96 .95 .93 1" )
 			( "clearFocus" )
 
 		// sort by mapname ?
 		conditionalScript serversort_1 2
-			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .1 .1 .1 .3 ; setitemcolor grpTabs forecolor .6 .6 .6 1 ; setitemcolor mapColumn backcolor .35 .35 .35 .2 ; setitemcolor mapColumnTab backcolor .35 .35 .35 .2 ; setitemcolor mapColumnTab forecolor .9 .9 .9 1" )
+			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .06 .07 .10 .3 ; setitemcolor grpTabs forecolor .70 .73 .79 1 ; setitemcolor mapColumn backcolor .06 .07 .10 .2 ; setitemcolor mapColumnTab backcolor .06 .07 .10 .2 ; setitemcolor mapColumnTab forecolor .96 .95 .93 1" )
 			( "clearFocus" )
 
 		// sort by playercount ?
 		conditionalScript serversort_2 2
-			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .1 .1 .1 .3 ; setitemcolor grpTabs forecolor .6 .6 .6 1 ;	setitemcolor playerColumn backcolor .35 .35 .35 .2 ; setitemcolor playerColumnTab backcolor .35 .35 .35 .2 ; setitemcolor playerColumnTab forecolor .9 .9 .9 1" )
+			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .06 .07 .10 .3 ; setitemcolor grpTabs forecolor .70 .73 .79 1 ;	setitemcolor playerColumn backcolor .06 .07 .10 .2 ; setitemcolor playerColumnTab backcolor .06 .07 .10 .2 ; setitemcolor playerColumnTab forecolor .96 .95 .93 1" )
 			( "clearFocus" )
 
 		// sort by gametype ?
 		conditionalScript serversort_3 2
-			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .1 .1 .1 .3 ; setitemcolor grpTabs forecolor .6 .6 .6 1 ; setitemcolor gametypeColumn backcolor .35 .35 .35 .2 ; setitemcolor gametypeColumnTab backcolor .35 .35 .35 .2 ; setitemcolor gametypeColumnTab forecolor .9 .9 .9 1" )
+			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .06 .07 .10 .3 ; setitemcolor grpTabs forecolor .70 .73 .79 1 ; setitemcolor gametypeColumn backcolor .06 .07 .10 .2 ; setitemcolor gametypeColumnTab backcolor .06 .07 .10 .2 ; setitemcolor gametypeColumnTab forecolor .96 .95 .93 1" )
 			( "clearFocus" )
 
 		// sort by ping ?
 		conditionalScript serversort_4 2
-			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .1 .1 .1 .3 ; setitemcolor grpTabs forecolor .6 .6 .6 1 ; setitemcolor pingColumn backcolor .35 .35 .35 .2 ; setitemcolor pingColumnTab backcolor .35 .35 .35 .2 ; setitemcolor pingColumnTab forecolor .9 .9 .9 1" )
+			( "setitemcolor grpColumns backcolor 0 0 0 0 ; setitemcolor grpTabs backcolor .06 .07 .10 .3 ; setitemcolor grpTabs forecolor .70 .73 .79 1 ; setitemcolor pingColumn backcolor .06 .07 .10 .2 ; setitemcolor pingColumnTab backcolor .06 .07 .10 .2 ; setitemcolor pingColumnTab forecolor .96 .95 .93 1" )
 			( "clearFocus" )
 
 		clearCvar ui_filterdescription
@@ -88,7 +88,7 @@ menuDef {
 		textscale		.2
 		textalignx		4
 		textaligny		8
-		forecolor		.6 .6 .6 1
+		forecolor		.70 .73 .79 1
 		visible			1
 		decoration
 	}
@@ -207,9 +207,9 @@ menuDef {
 		rect		$evalfloat(6+(FILTERS_WIDTH)+4+2) $evalfloat(32+16) $evalfloat((SUBWINDOW_WIDTH)-(FILTERS_WIDTH)-4-4) $evalfloat(.75*((SUBWINDOW_WIDTH)-(FILTERS_WIDTH)-4-4))
 		style		WINDOW_STYLE_FILLED
 		ownerdraw	UI_NETMAPPREVIEW
-		backcolor	0 0 0 .5
+		backcolor	.06 .07 .10 .5
 		border		WINDOW_BORDER_FULL
-		bordercolor	.1 .1 .1 .2
+		bordercolor	.15 .18 .23 .2
 		visible		1
 		decoration
 	}
@@ -225,7 +225,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 208 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -235,7 +235,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 232 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -245,7 +245,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 256 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -255,7 +255,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 280 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -265,7 +265,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 304 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -275,7 +275,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 328 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -285,7 +285,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 352 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .4
+		backcolor	.06 .07 .10 .4
 		visible		1
 		decoration
 	}
@@ -295,7 +295,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		12 376 $evalfloat((SUBWINDOW_WIDTH)-12-18) 12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.2 .2 .2 .2
+		backcolor	.06 .07 .10 .2
 		visible		1
 		decoration
 	}
@@ -321,20 +321,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		tooltip		"Click here to sort by Server Name"
 
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "serverColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "serverColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "serverColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "serverColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "serverColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "serverColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 0
 		}
 	}
@@ -346,7 +346,7 @@ menuDef {
 		style		WINDOW_STYLE_FILLED
 		backcolor	0 0 0 0
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -362,20 +362,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		tooltip		"Click here to sort by Campaign or Map name"
 
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "mapColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "mapColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "mapColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "mapColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "mapColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "mapColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 1
 		}
 	}
@@ -387,7 +387,7 @@ menuDef {
 		style		WINDOW_STYLE_FILLED
 		backcolor	0 0 0 0
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -403,20 +403,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		tooltip		"Click here to sort by Player Count"
 
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "playerColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "playerColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "playerColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "playerColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "playerColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "playerColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 2
 		}
 	}
@@ -428,7 +428,7 @@ menuDef {
 		style		WINDOW_STYLE_FILLED
 		backcolor	0 0 0 0
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -444,20 +444,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		tooltip		"Click here to sort by Game Type"
 
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "gametypeColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "gametypeColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "gametypeColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "gametypeColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "gametypeColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "gametypeColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 3
 		}
 	}
@@ -469,7 +469,7 @@ menuDef {
 		style		WINDOW_STYLE_FILLED
 		backcolor	0 0 0 0
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -485,20 +485,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		tooltip		"Click here to sort by Ping"
 
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "pingColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "pingColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "pingColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "pingColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "pingColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "pingColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 4
 		}
 	}
@@ -510,7 +510,7 @@ menuDef {
 		style		WINDOW_STYLE_FILLED
 		backcolor	0 0 0 0
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -526,20 +526,20 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 		tooltip		"Click here to sort by filter"
 		action {
 			setitemcolor "grpColumns" backcolor 0 0 0 0;
-			setitemcolor "grpTabs" backcolor .1 .1 .1 .3 ;
-			setitemcolor "grpTabs" forecolor .6 .6 .6 1 ;
-			setitemcolor "pingColumn" backcolor .35 .35 .35 .2 ;
-			setitemcolor "pingColumnTab" backcolor .35 .35 .35 .2 ;
-			setitemcolor "pingColumnTab" forecolor .9 .9 .9 1 ;
+			setitemcolor "grpTabs" backcolor .06 .07 .10 .3 ;
+			setitemcolor "grpTabs" forecolor .70 .73 .79 1 ;
+			setitemcolor "pingColumn" backcolor .06 .07 .10 .2 ;
+			setitemcolor "pingColumnTab" backcolor .06 .07 .10 .2 ;
+			setitemcolor "pingColumnTab" forecolor .96 .95 .93 1 ;
 			uiScript ServerSort 5
 		}
 	}
@@ -549,7 +549,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		$evalfloat(12+SERVERNAME_WIDTH+MAPNAME_WIDTH+PLAYERS_WIDTH+GAMETYPE_WIDTH+PING_WIDTH) 195 $evalfloat(FILTERS2_WIDTH+1) COLUMN_HEIGHT
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -565,10 +565,10 @@ menuDef {
 		textalignx	4
 		textaligny	12
 		style		WINDOW_STYLE_FILLED
-		backcolor	.1 .1 .1 .3
-		forecolor	.6 .6 .6 1
+		backcolor	.06 .07 .10 .3
+		forecolor	.70 .73 .79 1
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -578,7 +578,7 @@ menuDef {
 		group		GROUP_NAME
 		rect		$evalfloat(12+SERVERNAME_WIDTH+MAPNAME_WIDTH+PLAYERS_WIDTH+GAMETYPE_WIDTH+PING_WIDTH+FILTERS2_WIDTH) 195 12 COLUMN_HEIGHT
 		border		WINDOW_BORDER_FULL
-		bordercolor	.5 .5 .5 .5
+		bordercolor	.15 .18 .23 .5
 		visible		1
 		decoration
 	}
@@ -594,7 +594,7 @@ menuDef {
 		textstyle		ITEM_TEXTSTYLE_SHADOWED
 		textscale		.2
 		textaligny		-3
-		forecolor		.6 .6 .6 1
+		forecolor		.70 .73 .79 1
 		outlinecolor	.5 .5 .5 .4
 		feeder			FEEDER_SERVERS
 		elementtype		LISTBOX_TEXT
@@ -632,9 +632,9 @@ menuDef {
 		textscale		.2
 		textalignx		4
 		textaligny		11
-		forecolor		.6 .6 .6 1
+		forecolor		.70 .73 .79 1
 		border			WINDOW_BORDER_FULL
-		bordercolor		.5 .5 .5 .5
+		bordercolor		.15 .18 .23 .5
 		visible			1
 		decoration
 	}
@@ -649,9 +649,9 @@ menuDef {
 		textscale		.2
 		textalignx		4
 		textaligny		11
-		forecolor		.6 .6 .6 1
+		forecolor		.70 .73 .79 1
 		border			WINDOW_BORDER_FULL
-		bordercolor		.5 .5 .5 .5
+		bordercolor		.15 .18 .23 .5
 		visible			1
 		decoration
 	}

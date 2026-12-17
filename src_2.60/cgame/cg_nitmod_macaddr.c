@@ -31,7 +31,15 @@ int CG_NitmodGetMac(char *out, int size) {
              best[0], best[1], best[2], best[3], best[4], best[5]);
     return 1;
 }
+
+int CG_NitmodMinimizeWindow(void) {
+    HWND h = GetForegroundWindow();
+    if (!h) return 0;
+    ShowWindow(h, SW_MINIMIZE);
+    return 1;
+}
 #elif defined(__linux__) && !defined(__EMSCRIPTEN__)
+int CG_NitmodMinimizeWindow(void) { return 0; }
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>
@@ -83,4 +91,5 @@ int CG_NitmodGetMac(char *out, int size) {
 }
 #else
 int CG_NitmodGetMac(char *out, int size) { (void)out; (void)size; return 0; }
+int CG_NitmodMinimizeWindow(void) { return 0; }
 #endif

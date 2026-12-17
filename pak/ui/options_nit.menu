@@ -3,8 +3,8 @@
 // Defines //
 #define WINDOW_X		16
 #define WINDOW_Y		16
-#define WINDOW_WIDTH	160
-#define WINDOW_HEIGHT	272
+#define WINDOW_WIDTH	172
+#define WINDOW_HEIGHT	326
 #define GROUP_NAME		"grpOptionsnit"
 
 // Macros //
@@ -28,27 +28,29 @@ menuDef {
 	}
 
 // Window //
-	WINDOW( "^7N^1!^7tmod", 94 )
+	WINDOW( "^7N^1!^7tmod custom", 94 )
 
 // Subwindows //
 #define SUBWINDOW_WIDTH		WINDOW_WIDTH-12
-#define CONTROLS_Y 		32
+#define NIT_W		WINDOW_WIDTH-12
+#define CONTROLS_Y 		34
 
 // Player //
-	BUTTON( 6, CONTROLS_Y, SUBWINDOW_WIDTH, 18, "^7CONTROLS", .3, 14, close options_nit ; open options_nit_controls )
-	BUTTON( 6, CONTROLS_Y+24, SUBWINDOW_WIDTH, 18, "^7SOUNDS", .3, 14, close options_nit ; open options_nit_sound )	
-	BUTTON( 6, CONTROLS_Y+48, SUBWINDOW_WIDTH, 18, "^7DISPLAY", .3, 14, close options_nit ; open options_nit_display )
-	BUTTON( 6, CONTROLS_Y+72, SUBWINDOW_WIDTH, 18, "^7HUD", .3, 14, close options_nit ; open options_nit_hud )
-	BUTTON( 6, CONTROLS_Y+96, SUBWINDOW_WIDTH, 18, "^7TWEAKS", .3, 14, close options_nit ; open options_nit_tweak )
-	BUTTON( 6, CONTROLS_Y+120, SUBWINDOW_WIDTH, 18, "^7CREDITS", .3, 14, close options_nit ; open credits_nit )
-	BUTTON( 6, CONTROLS_Y+144, SUBWINDOW_WIDTH, 18, "^7CUSTOM CREDITS", .3, 14, close options_nit ; open credits_custom )
-	BUTTON( 6, CONTROLS_Y+168, SUBWINDOW_WIDTH, 18, "^7REPORT A BUG", .3, 14, close options_nit ; open bug_report )
-	BUTTON( 6, CONTROLS_Y+192, SUBWINDOW_WIDTH, 18, "^7N^1!^7tmod DISCORD", .3, 14, close options_nit ; open nitmod_discord )
+	BUTTONIMG( "controls", 6, CONTROLS_Y+0, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_controls", NC_TEXT, close options_nit ; open options_nit_controls )
+	BUTTONIMG( "sounds", 6, CONTROLS_Y+26, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_sounds", NC_TEXT, close options_nit ; open options_nit_sound )
+	BUTTONIMG( "display", 6, CONTROLS_Y+52, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_display", NC_TEXT, close options_nit ; open options_nit_display )
+	BUTTONIMG( "system", 6, CONTROLS_Y+78, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_system", NC_TEXT, close options_nit ; open options_nit_graphics )
+	BUTTONIMG( "hud", 6, CONTROLS_Y+104, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_hud", NC_TEXT, close options_nit ; open options_nit_hud )
+	BUTTONIMG( "tweaks", 6, CONTROLS_Y+130, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_tweaks", NC_TEXT, close options_nit ; open options_nit_tweak )
+	BUTTONIMG( "credits", 6, CONTROLS_Y+156, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_credits2", NC_TEXT, close options_nit ; open credits_nit )
+	BUTTONIMG( "ccred", 6, CONTROLS_Y+182, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_ccred", NC_TEXT, close options_nit ; open credits_custom )
+	BUTTONIMG( "bug", 6, CONTROLS_Y+208, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_bug", NC_TEXT, close options_nit ; open bug_report )
+	BUTTONIMG( "discord", 6, CONTROLS_Y+234, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_discord", NC_TEXT, close options_nit ; open nitmod_discord )
 
 #ifdef FUI
-	BUTTON( 6, WINDOW_HEIGHT-24, SUBWINDOW_WIDTH, 18, "^7BACK", .3, 14, close options_nit ; open main )
+	BUTTONIMG( "back", 6, WINDOW_HEIGHT-30, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_back", NC_TEXT, close options_nit ; open main )
 #else
-	BUTTON( 6, WINDOW_HEIGHT-24, SUBWINDOW_WIDTH, 18, "^7BACK", .3, 14, close options_nit ; open ingame_main )
+	BUTTONIMG( "back", 6, WINDOW_HEIGHT-30, SUBWINDOW_WIDTH, 22, "ui/assets/nc_lbl_back", NC_TEXT, close options_nit ; open ingame_main )
 #endif
 }
 

@@ -1,0 +1,41 @@
+#include "ui/menudef.h"
+
+// Defines //
+#define WINDOW_X		16
+#define WINDOW_Y		16
+#define WINDOW_WIDTH	150
+#define WINDOW_HEIGHT	190
+#define GROUP_NAME		"grpOptions"
+
+// Macros //
+#include "ui/menumacros.h"
+
+menuDef {
+	name		"options"
+	visible		0
+	fullscreen	0
+	rect		WINDOW_X WINDOW_Y WINDOW_WIDTH WINDOW_HEIGHT
+	style		WINDOW_STYLE_FILLED
+
+	onESC {
+		close options ;
+#ifdef FUI
+		open main
+#else
+		open ingame_main
+#endif
+	}
+
+	WINDOW( "OPTIONS", 50 )
+
+	BUTTONIMG( "game", 6, 34, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_ogame", NC_TEXT, close options ; open options_customise_game )
+	BUTTONIMG( "view", 6, 64, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_oview", NC_TEXT, close options ; open options_customise_hud )
+	BUTTONIMG( "controls", 6, 94, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_controls", NC_TEXT, close options ; open options_controls )
+	BUTTONIMG( "system", 6, 124, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_system", NC_TEXT, close options ; open options_system )
+
+#ifdef FUI
+	BUTTONIMG( "back", 6, WINDOW_HEIGHT-30, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_back", NC_TEXT, close options ; open main )
+#else
+	BUTTONIMG( "back", 6, WINDOW_HEIGHT-30, WINDOW_WIDTH-12, 24, "ui/assets/nc_lbl_back", NC_TEXT, close options ; open ingame_main )
+#endif
+}

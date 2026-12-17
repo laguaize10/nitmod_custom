@@ -3420,6 +3420,8 @@ void CG_LimboPanel_Filter_Draw( panel_button_t* button );
 void CG_LimboPanel_RenderSkillIcon( panel_button_t* button );
 void CG_LimboPanel_RenderTeamButton( panel_button_t* button );
 void CG_LimboPanel_RenderClassButton( panel_button_t* button );
+void CG_LimboPanel_RenderClassCard( panel_button_t* button );
+void CG_LimboPanel_RenderTeamCard( panel_button_t* button );
 void CG_LimboPanel_RenderObjectiveText( panel_button_t* button );
 void CG_LimboPanel_RenderCommandMap( panel_button_t* button );
 void CG_LimboPanel_RenderObjectiveBack( panel_button_t* button );
@@ -3482,15 +3484,15 @@ void CG_CommandMap_SetHighlightText( const char* text, float x, float y );
 void CG_CommandMap_DrawHighlightText( void );
 qboolean CG_CommandCentreSpawnPointClick( void );
 
-#define LIMBO_3D_X	287	//%	280
-#define LIMBO_3D_Y	382
-#define LIMBO_3D_W	128
-#define LIMBO_3D_H	96	//%	94
+#define LIMBO_3D_X	496
+#define LIMBO_3D_Y	391
+#define LIMBO_3D_W	138
+#define LIMBO_3D_H	78
 
-#define CC_2D_X 64
-#define CC_2D_Y 23
-#define CC_2D_W 352
-#define CC_2D_H 352
+#define CC_2D_X 34
+#define CC_2D_Y 32
+#define CC_2D_W 300
+#define CC_2D_H 300
 
 void CG_DrawPlayerHead( rectDef_t *rect, bg_character_t* character, bg_character_t* headcharacter, float yaw, float pitch, qboolean drawHat, hudHeadAnimNumber_t animation, qhandle_t painSkin, int rank, qboolean spectator );
 

@@ -1,0 +1,71 @@
+#include "ui/menudef.h"
+
+#define WINDOW_X		4
+#define WINDOW_Y		16
+#define WINDOW_WIDTH		632
+#define WINDOW_HEIGHT		448
+#define GROUP_NAME		"grpOptionsNitSystem2"
+
+#include "ui/menumacros.h"
+
+menuDef {
+	name		"options_nit_system2"
+	visible		0
+	fullscreen	0
+	rect		WINDOW_X WINDOW_Y WINDOW_WIDTH WINDOW_HEIGHT
+	style		WINDOW_STYLE_FILLED
+
+	onESC {
+		close options_nit_system2 ;
+		open options_nit_graphics
+	}
+
+	WINDOW( "^7N^1!^7tmod system extended", 94 )
+
+	SUBWINDOW( 6, 26, 310, 106, "^7IRC Client" )
+	MULTI( 136, 44, 178, 10, "^7IRC Mode:", .2, 8, "irc_mode", cvarFloatList { "Disabled" 0 "Direct" 1 "Nick" 2 "Mute" 4 "Dir+Nick" 3 "Dir+Mute" 5 "Nick+Mute" 6 "All" 7 }, "^0Direct, Nick (override nickname), Mute (mute channel)" )
+	EDITFIELD( 136, 56, 178, 10, "^7Server:", .2, 8, "irc_server", 25, 12, "^0IRC server name" )
+	EDITFIELD( 136, 68, 178, 10, "^7Channel #:", .2, 8, "irc_channel", 25, 12, "^0IRC channel name (no # needed)" )
+	NUMERICFIELD( 136, 80, 178, 10, "^7Port:", .2, 8, "irc_port", 5, "^0IRC server port" )
+	EDITFIELD( 136, 92, 178, 10, "^7Nickname:", .2, 8, "irc_nickname", 25, 12, "^0IRC nickname" )
+	NUMERICFIELD( 136, 104, 178, 10, "^7Kick rejoin time ms:", .2, 8, "irc_kick_rejoin", 5, "^0Auto rejoin time after a kick" )
+	NUMERICFIELD( 136, 116, 178, 10, "^7Reconnect time ms:", .2, 8, "irc_reconnect_delay", 5, "^0Auto reconnect time" )
+
+	SUBWINDOW( 6, 138, 310, 82, "^7Console" )
+	YESNO( 14, 156, 300, 10, "^7Auto Clear:", .2, 8, "con_autoclear", "^0Clear the console input after each command" )
+	CVARFLOATLABEL( 136, 168, 178, 10, "con_defaultHeight", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 48, 168, 220, 10, "^7Default Height:", .2, 8, "con_defaultHeight" 0.5 0 1, "^0Console height ratio (0.0 to 1.0)" )
+	EDITFIELD( 136, 180, 178, 10, "^7Font Name:", .2, 8, "con_fontName", 25, 12, "^0Console font (listfonts in the console)" )
+	MULTI( 136, 192, 178, 10, "^7Open Speed:", .2, 8, "con_openspeed", cvarFloatList { "Slow" 1 "Default" 3 "Fast" 6 "Instant" 200 }, "^0How fast the console opens" )
+	EDITFIELD( 136, 204, 178, 10, "^7Background Color:", .2, 8, "con_background", 25, 12, "^0RRGGBB[AA] or R G B [A] or a color name" )
+
+	SUBWINDOW( 322, 26, 310, 118, "^7Demo" )
+	MULTI( 452, 44, 178, 10, "^7Auto-Action:", .2, 8, "cg_autoAction", cvarFloatList { "None" 0 "Demo" 1 "Screenshot" 2 "Stats" 4 "Demo + SS" 3 "Demo + Stats" 5 "SS + Stats" 6 "All" 7 }, "^0Auto action at round start/end (All = demo, SS, stats)" )
+	NUMERICFIELD( 452, 56, 178, 10, "^7AVI FPS F1:", .2, 8, "demo_avifpsF1", 5, "^0AVI rate on F1 in demo" )
+	NUMERICFIELD( 452, 68, 178, 10, "^7AVI FPS F2:", .2, 8, "demo_avifpsF2", 5, "^0AVI rate on F2 in demo" )
+	NUMERICFIELD( 452, 80, 178, 10, "^7AVI FPS F3:", .2, 8, "demo_avifpsF3", 5, "^0AVI rate on F3 in demo" )
+	NUMERICFIELD( 452, 92, 178, 10, "^7AVI FPS F4:", .2, 8, "demo_avifpsF4", 5, "^0AVI rate on F4 in demo" )
+	NUMERICFIELD( 452, 104, 178, 10, "^7AVI FPS F5:", .2, 8, "demo_avifpsF5", 5, "^0AVI rate on F5 in demo" )
+	YESNO( 330, 116, 300, 10, "^7Draw Time Scale:", .2, 8, "demo_drawTimeScale", "^0Time scale window" )
+	YESNO( 330, 128, 300, 10, "^7Draw Help:", .2, 8, "demo_infoWindow", "^0Help window" )
+
+	SUBWINDOW( 322, 150, 310, 130, "^7EDV" )
+	YESNO( 330, 168, 300, 10, "^7Weapon Camera:", .2, 8, "demo_weaponcam", "^0Weapon camera window" )
+	EDITFIELD( 452, 180, 178, 10, "^7Follow Distance:", .2, 8, "demo_followDistance", 25, 12, "^0Follow distance X Y Z" )
+	EDITFIELD( 452, 192, 178, 10, "^7Axis Speed:", .2, 8, "demo_yawPitchRollSpeed", 25, 12, "^0Yaw Pitch Roll speed X Y Z" )
+	CVARFLOATLABEL( 450, 204, 178, 10, "demo_freecamspeed", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 204, 220, 10, "^7Free Cam Speed:", .2, 8, "demo_freecamspeed" 800 0 5000, "^0Free camera movement speed" )
+	YESNO( 330, 216, 300, 10, "^7No Pitch:", .2, 8, "demo_nopitch", "^0No pitch for missiles" )
+	YESNO( 330, 228, 300, 10, "^7PVS Hint:", .2, 8, "demo_pvshint", "^0Tracer from the demo player to the camera" )
+	YESNO( 330, 240, 300, 10, "^7Auto Time Scale Weapons:", .2, 8, "demo_autotimescaleweapons", "^0Auto time scale on missile weapons" )
+	YESNO( 330, 252, 300, 10, "^7Auto Time Scale:", .2, 8, "demo_autotimescale", "^0Auto time scale for missiles" )
+	YESNO( 330, 264, 300, 10, "^7Team Only Missile Cam:", .2, 8, "demo_teamonlymissilecam", "^0Missile cam only for the followed team" )
+
+	SUBWINDOW( 322, 286, 310, 46, "^7Multiview" )
+	YESNO( 330, 304, 300, 10, "^7Show Help:", .2, 8, "cg_specHelp", "^0Help windows in multiview" )
+	CVARFLOATLABEL( 450, 316, 178, 10, "mv_sensitivity", .2, ITEM_ALIGN_RIGHT, 178, 8 )
+	SLIDER( 362, 316, 220, 10, "^7Sensitivity:", .2, 8, "mv_sensitivity" 20 0 100, "^0Multiview mouse sensitivity" )
+
+
+	BUTTON( 6, 420, 140, 18, "^7BACK", .3, 14, close options_nit_system2 ; open options_nit_graphics )
+}

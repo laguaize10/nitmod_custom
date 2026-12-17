@@ -327,11 +327,12 @@ static qboolean CG_MapVoteInside(float x, float y, const rectDef_t *rect) {
 }
 
 void CG_NitmodMapVoteDraw( void ) {
-    static const vec4_t panel = {0, 0, 0, .8f}, selectedColor = {1, 1, 1, .3f};
-    static vec4_t textColor = {.6f, .6f, .6f, 1};
-    static const vec4_t normal = {.3f, .3f, .3f, .4f}, hover = {.5f, .5f, .5f, .4f};
-    static const vec4_t border = {.1f, .1f, .1f, .5f};
-    static vec4_t bright = {.9f, .9f, .9f, 1};
+    static const vec4_t panel = {.055f, .066f, .09f, .95f}, selectedColor = {.878f, .639f, .227f, .22f};
+    static const vec4_t titleBar = {.04f, .047f, .065f, 1}, brass = {.878f, .639f, .227f, 1}, line = {.14f, .17f, .22f, 1};
+    static vec4_t textColor = {.70f, .73f, .79f, 1};
+    static const vec4_t normal = {.09f, .11f, .15f, .95f}, hover = {.16f, .19f, .25f, .98f};
+    static const vec4_t border = {.14f, .17f, .22f, 1};
+    static vec4_t bright = {.96f, .95f, .93f, 1};
     int count = cgs.nitmodMapVoteCount, first = cgs.nitmodMapVoteOffset, end, i;
     float y, infoY = 81;
     char cycle[64];
@@ -342,8 +343,11 @@ void CG_NitmodMapVoteDraw( void ) {
     end = first + NITMOD_MAPVOTE_VISIBLE;
     if(end > count) end = count;
     CG_FillRect(10, 30, 620, 326, panel);
-    CG_DrawRect_FixedBorder(10, 30, 620, 326, 1, colorMdGrey);
-    CG_Text_Paint_Ext(24, 48, .25f, .25f, colorWhite, "MAP VOTE", 0, 0, ITEM_TEXTSTYLE_SHADOWED, &cgs.media.limboFont2);
+    CG_DrawRect_FixedBorder(10, 30, 620, 326, 1, line);
+    CG_FillRect(11, 31, 618, 22, titleBar);
+    CG_FillRect(11, 31, 4, 22, brass);
+    CG_FillRect(11, 53, 618, 1, line);
+    CG_Text_Paint_Ext(24, 48, .25f, .25f, bright, "MAP VOTE", 0, 0, 0, &cgs.media.limboFont2);
     if(!cgs.nitmodMapVoteListReceived) {
         CG_Text_Paint_Ext(24, 72, .2f, .2f, colorWhite, "Waiting for map list...", 0, 0, 0, &cgs.media.limboFont2);
         return;
@@ -359,7 +363,10 @@ void CG_NitmodMapVoteDraw( void ) {
     CG_Debriefing_Scrollbar_Draw(&mapVoteScrollbar);
     y = NITMOD_MAPVOTE_LIST_Y + NITMOD_MAPVOTE_ROW_H;
     for(i = first; i < end; ++i, y += NITMOD_MAPVOTE_ROW_H) {
-        if(i == cgs.nitmodMapVoteSelected) CG_FillRect(15, y - 10, 250, 12, selectedColor);
+        if(i == cgs.nitmodMapVoteSelected) {
+            CG_FillRect(15, y - 10, 250, 12, selectedColor);
+            CG_FillRect(15, y - 10, 2, 12, brass);
+        }
         CG_Text_Paint_Ext(15, y, .2f, .2f, textColor, cgs.nitmodMapVoteDisplayNames[i],
             0, 30, 0, &cgs.media.limboFont2);
         CG_Text_Paint_Ext(225, y, .2f, .2f, textColor,

@@ -22,9 +22,9 @@ menuDef {																										\
 		rect		0 19 204 136																				\
 		origin		ORIGIN_QUICKMESSAGE																			\
 		style		WINDOW_STYLE_FILLED																			\
-		backcolor	0 0 0 .75																					\
+		backcolor	.06 .07 .10 .75																					\
 		border		WINDOW_BORDER_FULL																			\
-		bordercolor	.5 .5 .5 .5																					\
+		bordercolor	.15 .18 .23 .5																					\
 		visible		1																							\
 		decoration																								\
 	}																											\
@@ -40,7 +40,7 @@ menuDef {																										\
 		textaligny	10																							\
 		style		WINDOW_STYLE_FILLED																			\
 		backcolor	.16 .2 .17 .8																				\
-		forecolor	.6 .6 .6 1																					\
+		forecolor	.70 .73 .79 1																					\
 		visible		1																							\
 		decoration																								\
 	}
@@ -58,7 +58,7 @@ menuDef {																										\
 		textstyle		ITEM_TEXTSTYLE_SHADOWED							\
 		textscale		.2												\
 		textaligny		8												\
-		forecolor		.6 .6 .6 1										\
+		forecolor		.70 .73 .79 1										\
 		visible			1												\
 		decoration														\
     }																	\
@@ -75,7 +75,7 @@ menuDef {																										\
 		textstyle		ITEM_TEXTSTYLE_SHADOWED							\
 		textscale		.2												\
 		textaligny		8												\
-		forecolor		.6 .6 .6 1										\
+		forecolor		.70 .73 .79 1										\
 		visible			1												\
 		decoration														\
     }																	\

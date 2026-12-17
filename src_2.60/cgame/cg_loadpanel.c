@@ -1,4 +1,5 @@
 #include "cg_local.h"
+#include "cg_nitmod_hud.h"
 #include "cg_nitmod_config.h"
 #include "../ui/ui_shared.h"
 
@@ -250,64 +251,88 @@ void CG_DrawConnectScreen( qboolean interactive, qboolean forcerefresh ) {
 		bg_mappic = 0;
 		bg_loadscreeninited = qtrue;
 	}
-	CG_FillRect(0, 0, 640, 480, colorBlack);
-	description.rect.x = 10; description.rect.y = 34;
-	description.rect.w = 180; description.rect.h = 250;
-	Vector4Set(descriptionFont.colour, 1, 1, 1, .75f);
-	description.font = &descriptionFont;
-	CG_LoadPanel_RenderMissionDescriptionText(&description);
-	heading.rect.x = 10; heading.rect.y = 24;
-	headingFont.scalex = headingFont.scaley = .35f;
-	Vector4Set(headingFont.colour, 1, 1, 1, 1);
-	heading.font = &headingFont;
-	CG_LoadPanel_RenderCampaignTypeText(&heading);
+	{
+	/* Nitmod custom look: anthracite + brass, 4:3 area centred on wide screens. */
+	vec4_t cBg = { .04f, .047f, .065f, 1 }, cPanel = { .055f, .066f, .09f, 1 }, cLine = { .15f, .18f, .23f, 1 };
+	vec4_t cBrass = { .88f, .64f, .23f, 1 }, cTx = { .70f, .73f, .79f, 1 }, cHi = { .96f, .95f, .93f, 1 };
+	vec4_t cDim = { .45f, .49f, .56f, 1 };
+	nitmodHudAnchor_t prevAnchor;
+	char title[128], sub[128];
+	float px = 24, pw = 592;
+	trap_R_SetColor(cBg);
+	trap_R_DrawStretchPic(0, 0, cgs.glconfig.vidWidth, cgs.glconfig.vidHeight, 0, 0, 0, 1, cgs.media.whiteShader);
+	trap_R_SetColor(NULL);
+	prevAnchor = CG_NitmodHudAnchor(NITMOD_HUD_CENTER);
+	/* header */
+	title[0] = 0;
+	Q_strncpyz(sub, CG_LoadPanel_GameTypeName(cgs.gametype), sizeof(sub));
+	if(cgs.gametype == GT_WOLF_CAMPAIGN) {
+		text = DC->nameForCampaign();
+		if(text) {
+			Q_strncpyz(title, text, sizeof(title));
+			Q_strcat(sub, sizeof(sub), va("  -  MAP %i OF %i", cgs.currentCampaignMap + 1, cgs.campaignData.mapCount));
+		}
+	} else if(cgs.arenaInfoLoaded) {
+		Q_strncpyz(title, cgs.arenaData.longname, sizeof(title));
+	}
+	Q_CleanStr(title);
+	Q_strupr(title);
+	Q_strupr(sub);
+	CG_FillRect(px, 22, 3, 40, cBrass);
+	CG_Text_Paint_Ext(px + 12, 36, .17f, .17f, cDim, sub, 0, 0, 0, &bg_loadscreenfont2);
+	CG_Text_Paint_Ext(px + 12, 60, .40f, .40f, cHi, title[0] ? title : "LOADING", 0, 0, 0, &bg_loadscreenfont1);
+	trap_R_SetColor(NULL);
+	CG_DrawPic(436, -4, 184, 92, trap_R_RegisterShaderNoMip("ui/assets/logo_nitmod_big.tga"));
+	CG_FillRect(px, 74, pw, 1, cLine);
+	/* map picture + briefing */
 	if(cgs.rawmapname[0]) {
 		if(!bg_mappic) {
 			bg_mappic = DC->registerShaderNoMip(va("levelshots/%s", cgs.rawmapname));
 			if(!bg_mappic) bg_mappic = DC->registerShaderNoMip("levelshots/unknownmap");
 		}
+		CG_FillRect(px, 88, 232, 176, cLine);
 		trap_R_SetColor(NULL);
-		CG_DrawPic(224, 2, 192, 144, bg_mappic);
+		CG_DrawPic(px + 1, 89, 230, 174, bg_mappic);
 	}
-	if(cgs.gametype == GT_WOLF_CAMPAIGN) {
-		text = DC->nameForCampaign();
-		if(text) {
-			CG_Text_Paint_Centred_Ext(320, 160, .3f, .3f, campaignpTxt.colour, text, 0, 0, 0, &bg_loadscreenfont2);
-			CG_Text_Paint_Centred_Ext(320, 175, .3f, .3f, campaignpTxt.colour,
-				va("%iof%i", cgs.currentCampaignMap + 1, cgs.campaignData.mapCount), 0, 0, 0, &bg_loadscreenfont2);
-		}
-	} else if(cgs.arenaInfoLoaded) {
-		CG_Text_Paint_Centred_Ext(320, 160, .3f, .3f, campaignpTxt.colour, cgs.arenaData.longname, 0, 0, 0, &bg_loadscreenfont2);
-	}
+	CG_Text_Paint_Ext(280, 100, .16f, .16f, cBrass, "MISSION BRIEFING", 0, 0, 0, &bg_loadscreenfont2);
+	description.rect.x = 276; description.rect.y = 100;
+	description.rect.w = 340; description.rect.h = 170;
+	descriptionFont.scalex = descriptionFont.scaley = .2f;
+	Vector4Copy(cTx, descriptionFont.colour);
+	description.font = &descriptionFont;
+	CG_LoadPanel_RenderMissionDescriptionText(&description);
+	/* progress bar */
 	trap_GetHunkData(&used, &expected);
+	fraction = 0;
 	if(expected > 0) {
 		fraction = (float)used / expected;
 		if(fraction < 0) fraction = 0;
 		if(fraction > 1) fraction = 1;
-		CG_FilledBar(260, 458, 120, 10, colorMdRed, NULL, NULL, fraction, 0x50);
-		CG_DrawRect_FixedBorder(260, 458, 120, 10, 1, colorDkGrey);
 	}
-	CG_Text_Paint_Centred_Ext(320, 466, .2f, .2f, colorWhite, cg.infoScreenText, 0, 0, 7, &bg_loadscreenfont2);
+	CG_FillRect(px, 450, pw, 4, cLine);
+	CG_FillRect(px, 450, pw * fraction, 4, cBrass);
+	CG_Text_Paint_Ext(px, 444, .16f, .16f, cDim, cg.infoScreenText, 0, 0, 0, &bg_loadscreenfont2);
+	{
+		const char *pc = va("%i%%", (int)(fraction * 100));
+		CG_Text_Paint_Ext(px + pw - CG_Text_Width_Ext(pc, .16f, 0, &bg_loadscreenfont2), 444, .16f, .16f, cBrass, pc, 0, 0, 0, &bg_loadscreenfont2);
+	}
+	CG_Text_Paint_Ext(px + pw - CG_Text_Width_Ext("N!TMOD CUSTOM", .13f, 0, &bg_loadscreenfont2), 472, .13f, .13f, cDim, "N!TMOD CUSTOM", 0, 0, 0, &bg_loadscreenfont2);
 	DC->getConfigString(CS_SERVERINFO, info, sizeof(info));
 	if(info[0]) {
 		int last = -1;
 		int motdBase = NITMOD_UsesOriginalProtocol() ? 841 : CS_CUSTMOTD;
+		float cardH;
+		for(i = 0; i < 7; ++i) if(CG_ConfigString(motdBase + i)[0]) last = i;
+		cardH = 40 + (last + 1) * 11 + (last >= 0 ? 6 : 0);
+		CG_FillRect(px, 276, pw, cardH, cLine);
+		CG_FillRect(px + 1, 277, pw - 2, cardH - 2, cPanel);
+		CG_FillRect(px, 276, 3, cardH, cBrass);
 		text = Info_ValueForKey(info, "sv_hostname");
 		if(!text[0]) text = "ETHost";
-		width = CG_Text_Width_Ext(text, .25f, 32, &bg_loadscreenfont1);
-		for(i = 0; i < 7; ++i) {
-			float lineWidth;
-			const char *line = CG_ConfigString(motdBase + i);
-			if(!line[0]) continue;
-			last = i;
-			lineWidth = CG_Text_Width_Ext(line, .25f, 50, &bg_loadscreenfont1);
-			if(lineWidth > width) width = lineWidth;
-		}
-		if(last >= 0) CG_FillRect(320 - width * .5f - 4, 268, width + 8, last * 11 + 35, shade);
-		CG_Text_Paint_Centred_Ext(320, 280, .25f, .25f, colorWhite, text, 0, 32, 0, &bg_loadscreenfont1);
+		CG_Text_Paint_Ext(px + 14, 300, .27f, .27f, cHi, text, 0, 40, 0, &bg_loadscreenfont1);
 		for(i = 0; i < 7; ++i) {
 			const char *line = CG_ConfigString(motdBase + i);
-			if(line[0]) CG_Text_Paint_Centred_Ext(320, 300 + i * 11, .2f, .2f, colorWhite, line, 0, 50, 0, &bg_loadscreenfont2);
+			if(line[0]) CG_Text_Paint_Ext(px + 14, 320 + i * 11, .18f, .18f, cTx, line, 0, 70, 0, &bg_loadscreenfont2);
 		}
 		icons[0] = bg_filter_ff; icons[1] = bg_filter_bt; icons[2] = bg_filter_al;
 		icons[3] = bg_filter_hw; icons[4] = bg_filter_lv; icons[5] = ccxac;
@@ -321,12 +346,12 @@ void CG_DrawConnectScreen( qboolean interactive, qboolean forcerefresh ) {
 		for(i = 0; i < 6; ++i) {
 			tint[3] = enabled[i] ? 1 : .2f;
 			trap_R_SetColor(tint);
-			CG_DrawPic(236 + i * 28, 408, 16, 16, icons[i]);
+			CG_DrawPic(px + i * 26, 276 + cardH + 8, 16, 16, icons[i]);
 		}
 		trap_R_SetColor(NULL);
 	}
-	CG_Text_Paint_Centred_Ext(320, 450, .2f, .2f, colorWhite,
-		"^7N^1!^7tmod custom", 0, 0, 0, &bg_loadscreenfont2);
+	CG_NitmodHudAnchor(prevAnchor);
+	}
 	if(interactive) DC->drawHandlePic(DC->cursorx, DC->cursory, 32, 32, DC->Assets.cursor);
 	if(forcerefresh) DC->updateScreen();
 	inside = qfalse;
